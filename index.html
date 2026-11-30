@@ -621,6 +621,87 @@ body.reduce .door{animation:none}
   #app{height:auto}
   .screen,.donegrid,.panel{display:block;overflow:visible}
 }
+
+/* ---------- Version 2: Kopfleiste, Kacheln, Fenster ---------- */
+.appbar{background:#081430;border-bottom:1px solid rgba(169,220,255,.3);padding-top:calc(6px + env(safe-area-inset-top))}
+.appbar .t2{color:#d3eaff;font-weight:800;opacity:1}
+.appbar .t1{color:#fff}
+.screen{padding-bottom:max(10px, calc(env(safe-area-inset-bottom) * .5))}
+button.agentchip{background:rgba(24,52,101,.95);border:1px solid var(--line);border-radius:12px;min-height:46px;padding:6px 14px;font-size:16px;color:var(--snow)}
+button.agentchip b{color:var(--gold)}
+.tiles3{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:none}
+.stile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 12px 10px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(24,52,101,.95),rgba(16,36,76,.95));box-shadow:var(--shadow);color:var(--snow);min-height:112px}
+.stile .sic{font-size:28px;line-height:1}
+.stile .sl{font-size:14px;font-weight:800;color:var(--ice)}
+.stile .sv{font-size:22px;font-weight:900}
+.stile .track{display:block;width:100%;height:8px;background:#0a1530;border-radius:6px;overflow:hidden;margin-top:auto}
+.stile .fill{display:block;height:100%;background:linear-gradient(90deg,var(--ice2),var(--ice))}
+.stile.gold .fill{background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.stile .sbadge{position:absolute;right:8px;top:8px;background:#7a5a2a;color:#ffe9c2;border-radius:999px;font-size:11px;font-weight:900;padding:3px 8px}
+.stile.art{grid-column:1/-1;min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 10px;border-color:rgba(243,197,82,.6);background:radial-gradient(200px 80px at 20% 0,rgba(243,197,82,.18),transparent),linear-gradient(180deg,rgba(40,30,70,.95),rgba(20,24,60,.95))}
+.stile.art .sv{font-size:18px;margin-left:auto}
+.stile.art .mini{display:flex;gap:4px;width:100%}
+.stile.art .mini i{font-style:normal;font-size:20px;filter:brightness(0) invert(.35);opacity:.6}
+.stile.art .mini i.f{filter:none;opacity:1}
+.modal.wide .box{max-width:880px}
+.modal .box h2{margin-top:0}
+
+/* Agentenausweis und Namenswahl */
+.idcard.wide{max-width:860px;padding:18px 22px}
+.idcard.wide h1{font-size:32px;margin:2px 0 4px}
+.idcard.wide p{font-size:17px;margin:6px 0}
+.npick{text-align:center}
+.nprev{display:flex;flex-direction:column;align-items:center;margin:4px 0 10px}
+.nprev b{font-size:34px;color:var(--gold);letter-spacing:.02em;min-height:44px}
+.ncols{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left}
+.nlab{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--ice);margin-bottom:6px}
+.ngrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ngrid button{min-height:44px;border-radius:10px;border:2px solid var(--line);background:rgba(10,21,48,.55);font-weight:800;font-size:16px;color:var(--snow);padding:4px}
+.ngrid button.on{background:var(--gold);color:#241800;border-color:#ffe39a}
+.idhead{text-align:center}
+.idname{text-align:center;font-size:38px;font-weight:900;color:var(--gold);margin:6px 0}
+.idstats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+.idstats span{background:rgba(10,21,48,.5);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:800;font-size:15px}
+
+/* Missionsübersicht */
+.mlist{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mrow{display:grid;grid-template-columns:30px 66px 1fr;grid-template-rows:auto auto;align-items:center;text-align:left;gap:0 6px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(10,21,48,.5);color:var(--snow);min-height:52px}
+.mrow .mi{grid-row:1/span 2;font-size:18px;text-align:center}
+.mrow .md{grid-row:1/span 2;font-size:13px;font-weight:800;color:var(--ice)}
+.mrow .mt{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .mr{font-size:12px;color:var(--muted)}
+.mrow.solved{border-color:rgba(243,197,82,.6);background:rgba(31,77,58,.55)}
+.mrow.solved .mi{color:var(--gold)}
+.mrow.locked{opacity:.55}
+.pickle{position:absolute;right:10px;bottom:10px;font-size:15px;opacity:.13;background:none;border:none;padding:4px;transform:rotate(-24deg)}
+
+/* Energiekoffer */
+.case{background:linear-gradient(180deg,#6b4423,#4a2d14);border-radius:18px;padding:10px 12px 14px;border:3px solid #2e1a09;box-shadow:inset 0 0 0 2px #8a5a2e,var(--shadow)}
+.case .lid{text-align:center;font-size:11px;font-weight:900;letter-spacing:.2em;color:#f1d6a6;margin-bottom:8px}
+.kin{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;background:radial-gradient(circle at 50% 40%,#3b1f4f,#1e0f2a);border-radius:12px;padding:12px;box-shadow:inset 0 4px 14px rgba(0,0,0,.6)}
+.kslot{position:relative;aspect-ratio:100/112;border-radius:12px;background:rgba(0,0,0,.25);box-shadow:inset 0 2px 8px rgba(0,0,0,.6);touch-action:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.kslot svg{width:88%;height:auto}
+.kslot.has{cursor:pointer}
+.dust{position:absolute;inset:0;pointer-events:none;border-radius:12px;transition:opacity .35s;
+  background:radial-gradient(circle at 20% 30%,rgba(190,170,140,.9) 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,rgba(170,150,120,.9) 0 2px,transparent 3px),radial-gradient(circle at 40% 80%,rgba(200,180,150,.9) 0 1.5px,transparent 2.5px),linear-gradient(160deg,rgba(150,130,105,.92),rgba(110,95,80,.92));background-size:13px 13px,17px 17px,11px 11px,100% 100%}
+.dust.l0{opacity:0}.dust.l1{opacity:.18}.dust.l2{opacity:.34}.dust.l3{opacity:.5}.dust.l4{opacity:.66}.dust.l5{opacity:.8}
+.kslot.shine::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);animation:shine 3.5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%{transform:translateX(-60%)}60%,100%{transform:translateX(60%)}}
+body.reduce .kslot.shine::after{animation:none;opacity:0}
+
+/* Vitrine */
+.vitrine{position:relative}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.vcell{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 8px 12px;border-radius:16px;border:1px solid rgba(169,220,255,.35);background:linear-gradient(180deg,rgba(169,220,255,.10),rgba(10,21,48,.55));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -20px 30px rgba(0,0,0,.25);color:var(--snow);min-height:150px}
+.vcell .vic{font-size:56px;line-height:1.1;filter:brightness(0) invert(.25);opacity:.55}
+.vcell.found{border-color:rgba(243,197,82,.7);background:radial-gradient(120px 90px at 50% 35%,rgba(243,197,82,.25),transparent),linear-gradient(180deg,rgba(169,220,255,.12),rgba(10,21,48,.55))}
+.vcell.found .vic{filter:drop-shadow(0 0 14px rgba(255,220,140,.7));opacity:1}
+.vcell .vn{font-weight:800;font-size:15px;text-align:center}
+.vcell .vo{font-size:12px;color:var(--muted)}
+.spider{position:absolute;right:30px;top:-120px;font-size:60px;transition:top 2.2s ease-in-out;pointer-events:none}
+.spider.down{top:30%}
+.artbig{font-size:110px;text-align:center;line-height:1.15;filter:drop-shadow(0 0 22px rgba(255,220,140,.6))}
+@media (max-width:1140px){.ngrid button{font-size:15px}.vcell{min-height:130px}.vcell .vic{font-size:48px}}
 </style>
 </head>
 <body>
@@ -741,7 +822,7 @@ function fragSVG(id, opts) {
 
 /* ---------- Speicher ---------- */
 function freshState() {
-  var s = { v: 1, missions: {}, fragments: [], settings: { snow: true, motion: true }, last: null, introSeen: false, agent: '', read: [], prolog: [], egg: false, certTitle: '' };
+  var s = { v: 1, missions: {}, fragments: [], settings: { snow: true, motion: true }, last: null, introSeen: false, agent: '', read: [], prolog: [], egg: false, certTitle: '', srvDay: '', rolls: 0, lastRoll: '', wipes: 0, eggs: {}, dust: {} };
   for (var i = 1; i <= 14; i++) s.missions[i] = { started: false, solved: false, attempts: 0, hints: 0, data: null, solvedAt: null };
   if (TEACHER) s.teacher = { simDate: '', unlockAll: true };
   return s;
@@ -766,6 +847,12 @@ function sanitize(s) {
   f.read = Array.isArray(s.read) ? s.read.filter(function (x) { return typeof x === 'string'; }) : [];
   f.prolog = Array.isArray(s.prolog) ? s.prolog.filter(function (x) { return typeof x === 'number'; }) : [];
   f.egg = !!s.egg; f.certTitle = typeof s.certTitle === 'string' ? s.certTitle : '';
+  f.srvDay = typeof s.srvDay === 'string' ? s.srvDay : '';
+  f.rolls = Math.max(0, s.rolls | 0); f.lastRoll = typeof s.lastRoll === 'string' ? s.lastRoll : '';
+  f.wipes = Math.max(0, s.wipes | 0);
+  f.eggs = (s.eggs && typeof s.eggs === 'object') ? s.eggs : {}; if (s.egg && !f.eggs.kristall) f.eggs.kristall = '2026-12-01';
+  f.dust = (s.dust && typeof s.dust === 'object') ? s.dust : {};
+  for (var q = 1; q <= 14; q++) if (s.missions[q] && typeof s.missions[q].solvedDay === 'string') f.missions[q].solvedDay = s.missions[q].solvedDay;
   if (TEACHER && s.teacher) { f.teacher.simDate = s.teacher.simDate || ''; f.teacher.unlockAll = s.teacher.unlockAll !== false; }
   return f;
 }
@@ -795,7 +882,7 @@ function showStoreError() {
 }
 function today() {
   if (TEACHER && STATE && STATE.teacher && STATE.teacher.simDate) return STATE.teacher.simDate;
-  return zurichToday();
+  return trustedToday();
 }
 function isUnlocked(m) {
   if (TEACHER && STATE.teacher && STATE.teacher.unlockAll) return true;
@@ -2098,14 +2185,338 @@ var LOG = [
   { id: 'l11', date: '2026-12-18', after: 14, from: 'pol', title: 'Danke, Spezialteam!', text: [
     'Die Weihnachtsmaschine läuft wieder. Die Werkstatt arbeitet auf Hochtouren und alle Geschenke werden rechtzeitig fertig.',
     'Das verdanken wir euch, {name}. Frohe Weihnachten!',
-    'PS von Professor Frostbart: Habt ihr eigentlich meine geheime Schneeflocke in der Zentrale schon gefunden? ❄'] },
-  { id: 'egg', egg: true, from: 'frost', title: 'Geheimakte Schneeflocke', text: [
-    'Psst, {name}! Du hast meine geheime Schneeflocke gefunden.',
-    'Nur die aufmerksamsten Agentinnen und Agenten entdecken sie. Verrate das Versteck nicht weiter!',
-    'Als Dank erhältst du das Abzeichen der Schneeflocken-Agenten. Du findest es ab jetzt oben in der Zentrale.',
-    'Dein Professor Frostbart ❄'] }
+    'PS von Professor Frostbart: In der Zentrale sind sechs geheime Artefakte versteckt. Wie viele habt ihr gefunden? ❄'] }
 ];
 var DECKNAMEN = ['Schneefuchs', 'Polarstern', 'Nordlicht', 'Eisfalke', 'Frostfeder', 'Sternschnuppe', 'Gletscherwolf', 'Schneeeule'];
+
+
+/* =========================================================
+   VERTRAUENSWÜRDIGE ZEIT: Datum vom Server statt vom iPad
+   ========================================================= */
+var SRV = { ok: false, ts: 0, perf: 0, warned: false };
+function zurichDayFromTs(ts) {
+  try {
+    var f = new Intl.DateTimeFormat('de-CH', { timeZone: 'Europe/Zurich', year: 'numeric', month: '2-digit', day: '2-digit' });
+    var p = {}; f.formatToParts(new Date(ts)).forEach(function (x) { p[x.type] = x.value; });
+    if (p.year && p.month && p.day) return p.year + '-' + p.month + '-' + p.day;
+  } catch (e) {}
+  var d = new Date(ts + 3600000);
+  return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0');
+}
+function trustedToday() {
+  if (SRV.ok) return zurichDayFromTs(SRV.ts + (performance.now() - SRV.perf));
+  var dev = zurichToday();
+  var last = (STATE && STATE.srvDay) || '2026-11-30';
+  return dev < last ? dev : last;
+}
+function syncTime(cb) {
+  var done = false;
+  function fin() { if (!done) { done = true; if (cb) cb(); } }
+  try {
+    var t0 = performance.now();
+    fetch('manifest.webmanifest?zeit=' + Date.now(), { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+      var d = r.headers.get('Date'); var ts = d ? Date.parse(d) : NaN;
+      if (isNaN(ts)) { fin(); return; }
+      SRV.ts = ts; SRV.perf = (t0 + performance.now()) / 2; SRV.ok = true;
+      var day = zurichDayFromTs(ts);
+      if (!STATE.srvDay || day > STATE.srvDay) { STATE.srvDay = day; saveState(); }
+      fin();
+    }).catch(fin);
+    setTimeout(fin, 6000);
+  } catch (e) { fin(); }
+}
+function timeTravelCheck() {
+  if (SRV.warned || !SRV.ok || TEACHER) return;
+  var dev = zurichToday(), real = trustedToday();
+  if (dev <= real) return;
+  SRV.warned = true;
+  var m = modal([
+    h('div', { style: 'font-size:64px;text-align:center', text: '⏰' }),
+    h('h2', { style: 'text-align:center;color:var(--gold)', text: 'Zeitreise erkannt!' }),
+    h('p', { style: 'font-size:19px', text: 'Die Uhr deines iPads behauptet, heute sei ' + dateInfo(dev).wd + ', der ' + parseInt(dev.slice(8), 10) + '. ' + (dev.slice(5, 7) === '12' ? 'Dezember' : 'Monat') + '.' }),
+    h('p', { style: 'font-size:19px', text: 'Professor Frostbart hat seine Zeitmaschine aber schon vor hundert Jahren im Schnee verloren. Am Nordpol gilt deshalb die echte Zeit der Einsatzzentrale.' }),
+    h('p', { style: 'font-size:19px', text: 'Die Türchen öffnen sich genau dann, wenn es so weit ist. Nicht früher. Versprochen!' })
+  ]);
+  return m;
+}
+
+/* =========================================================
+   DECKNAMEN aus zwei Wortteilen
+   ========================================================= */
+var NAME_A = ['Schnee', 'Frost', 'Stern', 'Eis', 'Nord', 'Glitzer', 'Zimt', 'Polar', 'Winter', 'Funkel', 'Tannen', 'Mond'];
+var NAME_B = ['fuchs', 'falke', 'wolf', 'eule', 'flocke', 'bär', 'luchs', 'hase', 'zapfen', 'schweif', 'kristall', 'glocke'];
+function validName(n) {
+  n = String(n || '');
+  return NAME_A.some(function (a) { return n.indexOf(a) === 0 && NAME_B.indexOf(n.slice(a.length)) >= 0; });
+}
+function randomName(not) {
+  var n;
+  do { n = NAME_A[Math.floor(Math.random() * NAME_A.length)] + NAME_B[Math.floor(Math.random() * NAME_B.length)]; } while (n === not);
+  return n;
+}
+function addDays(iso, n) {
+  var p = iso.split('-').map(Number);
+  var d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + n, 12));
+  return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0');
+}
+function daysBetween(a, b) {
+  var pa = a.split('-').map(Number), pb = b.split('-').map(Number);
+  return Math.round((Date.UTC(pb[0], pb[1] - 1, pb[2]) - Date.UTC(pa[0], pa[1] - 1, pa[2])) / 86400000);
+}
+function dayLabel(iso) { var p = iso.split('-'); return dateInfo(iso).wd + ', ' + parseInt(p[2], 10) + '.' + parseInt(p[1], 10) + '.'; }
+var FREE_DAY = '2026-12-18';
+function nextRollDay() { return STATE.lastRoll ? addDays(STATE.lastRoll, 2) : today(); }
+function canRoll() { return today() >= nextRollDay(); }
+
+function namePicker(initial, onDone, btnText) {
+  var sel = { a: null, b: null };
+  if (validName(initial)) { NAME_A.forEach(function (a) { if (initial.indexOf(a) === 0 && NAME_B.indexOf(initial.slice(a.length)) >= 0) { sel.a = a; sel.b = initial.slice(a.length); } }); }
+  var wrap = h('div', { class: 'npick' });
+  function paint() {
+    wrap.innerHTML = '';
+    var prev = sel.a && sel.b ? sel.a + sel.b : (sel.a || '…') + (sel.b || '…');
+    wrap.appendChild(h('div', { class: 'nprev' }, h('span', { class: 'small muted', text: 'Dein Deckname' }), h('b', { text: prev })));
+    var cols = h('div', { class: 'ncols' });
+    [['Teil 1', NAME_A, 'a'], ['Teil 2', NAME_B, 'b']].forEach(function (c) {
+      var g = h('div', { class: 'ngrid' });
+      c[1].forEach(function (w) {
+        g.appendChild(h('button', { type: 'button', class: sel[c[2]] === w ? 'on' : '', text: c[2] === 'b' ? w : w + '…', onclick: function () { sel[c[2]] = w; paint(); } }));
+      });
+      cols.appendChild(h('div', {}, h('div', { class: 'nlab', text: c[0] }), g));
+    });
+    wrap.appendChild(cols);
+    wrap.appendChild(h('div', { class: 'row', style: 'justify-content:center;margin-top:12px' },
+      h('button', { type: 'button', class: 'btn', text: '🎲 Zufall', onclick: function () { var n = randomName(sel.a && sel.b ? sel.a + sel.b : ''); NAME_A.forEach(function (a) { if (n.indexOf(a) === 0 && NAME_B.indexOf(n.slice(a.length)) >= 0) { sel.a = a; sel.b = n.slice(a.length); } }); paint(); } }),
+      h('button', { type: 'button', class: 'btn primary', style: 'font-size:19px;min-height:54px', disabled: !(sel.a && sel.b), text: btnText || 'Einsatz starten ▶', onclick: function () { if (sel.a && sel.b) onDone(sel.a + sel.b); } })));
+  }
+  paint();
+  return wrap;
+}
+
+function openIdCard() {
+  var box = h('div');
+  var m = modal(box);
+  function paint() {
+    box.innerHTML = '';
+    var t = today();
+    box.appendChild(h('div', { class: 'idhead' }, h('div', { class: 'badge-id', text: '🪪 Agentenausweis' }), h('div', { class: 'small muted', text: 'Geheime Ermittlungszentrale am Nordpol' })));
+    box.appendChild(h('div', { class: 'idname', text: STATE.agent }));
+    var found = eggCount();
+    box.appendChild(h('div', { class: 'idstats' },
+      h('span', { text: '✓ ' + solvedCount() + ' Missionen' }), h('span', { text: '💎 ' + fragCount() + ' Fragmente' }), found ? h('span', { text: '🏺 ' + found + ' Artefakte' }) : null));
+    if (t >= FREE_DAY) {
+      box.appendChild(h('div', { class: 'card', style: 'border-color:var(--gold)' },
+        h('b', { text: '📜 Sonderbewilligung der Einsatzleitung' }),
+        h('p', { text: 'Kommandantin Polaris hat entschieden: Auf einer Urkunde soll niemand «' + (STATE.agent === 'Zimtschweif' ? 'Mondzapfen' : 'Zimtschweif') + '» heissen müssen, wenn er sich lieber anders nennen möchte.' }),
+        h('p', { text: 'Heute darfst du deinen Decknamen deshalb noch einmal ganz frei zusammensetzen. Die Würfel bleiben im Schrank.' }),
+        h('button', { type: 'button', class: 'btn primary', text: '✏️ Deckname frei wählen', onclick: function () {
+          box.innerHTML = '';
+          box.appendChild(h('h3', { text: '✏️ Wähle deinen Decknamen' }));
+          box.appendChild(namePicker(STATE.agent, function (n) { STATE.agent = n; saveState(); toast('Neuer Deckname: ' + n); m.remove(); render(); }, 'Speichern ✓'));
+        } })));
+      return;
+    }
+    if (canRoll()) {
+      box.appendChild(h('div', { class: 'card' },
+        h('b', { text: '🎲 Deckname neu würfeln' }),
+        h('p', { class: 'small', text: 'Achtung: Der Würfel entscheidet und es gibt kein Zurück. Danach kannst du erst in 48 Stunden wieder würfeln.' }),
+        h('button', { type: 'button', class: 'btn', text: '🎲 Würfeln', onclick: function () {
+          var old = STATE.agent;
+          STATE.agent = randomName(old); STATE.lastRoll = t; STATE.rolls = (STATE.rolls || 0) + 1; saveState();
+          paint();
+          toast('🎲 Die Würfel sind gefallen: Aus ' + old + ' wird ' + STATE.agent + '!');
+          if (STATE.rolls >= 2) setTimeout(function () { findEgg('julbock'); }, 900);
+        } })));
+    } else {
+      box.appendChild(h('div', { class: 'card' }, h('b', { text: '🎲 Der Würfel ruht sich aus' }),
+        h('p', { class: 'small', text: 'Neu würfeln kannst du wieder ab ' + dayLabel(nextRollDay()) + ' Am 18. Dezember gibt es eine Überraschung für alle, die mit ihrem Namen nicht ganz glücklich sind.' })));
+    }
+  }
+  paint();
+}
+
+/* =========================================================
+   ARTEFAKTE (Easter Eggs)
+   ========================================================= */
+var ARTS = [
+  { id: 'kristall', ic: '❄️', n: 'Frostbarts Schneeflocken-Siegel', o: 'Ermittlungszentrale', hint: 'Fünfmal anklopfen', how: 'Fünfmal schnell auf die Schneeflocke oben links in der Zentrale tippen.',
+    t: 'Mit diesem Siegel hat Professor Frostbart alle geheimen Zettel unterschrieben. So wusstet ihr immer, dass die Spur von ihm stammt. Jetzt gehört das Siegel dir.' },
+  { id: 'julbock', ic: '🎲', n: 'Würfel der Kommandantin', o: 'Einsatzleitung', hint: 'Wer zweimal würfelt', how: 'Den Decknamen zweimal neu würfeln (Deckname oben antippen, nur alle 48 Stunden möglich).',
+    t: 'Kommandantin Polaris verteilt die Decknamen am Nordpol mit diesem uralten Würfel aus Gletschereis. Wer ihn zweimal rollen lässt, darf ihn behalten.' },
+  { id: 'spinne', ic: '⏳', n: 'Frostbarts Schneesanduhr', o: 'Frostbarts Labor', hint: 'Nur für Geduldige', how: 'Die Artefakte-Vitrine öffnen und zwei Minuten lang nichts antippen.',
+    t: 'Statt Sand rieselt in dieser Uhr feiner Pulverschnee. Professor Frostbart misst damit, wie lange die Weihnachtsmaschine ohne Energie durchhält. Sie zeigt sich nur denen, die selbst geduldig warten können.' },
+  { id: 'besen', ic: '🪶', n: 'Ylvas Staubwedel', o: 'Werkstatt', hint: 'Wer fleissig putzt, findet', how: 'Im Energiekoffer insgesamt 25-mal Staub von den Fragmenten wischen. Staub entsteht alle zwei Tage.',
+    t: 'Ylva aus der Werkstatt hat diesen Wedel aus Federn der Schneeeule gebunden. Sie schenkt ihn allen, die ihre Energiefragmente so sorgfältig pflegen wie sie selbst.' },
+  { id: 'gurke', ic: '🧤', n: 'Noras verlorener Handschuh', o: 'Missionsakten', hint: 'Seit der Sturmnacht verschwunden', how: 'In der Missionsübersicht unten rechts den fast unsichtbaren Handschuh antippen.',
+    t: 'Seit der Sturmnacht sucht Elfe Nora ihren roten Handschuh. Er lag die ganze Zeit gut versteckt zwischen den Missionsakten. Nora sagt, du darfst ihn behalten. Sie hat ja noch einen.' },
+  { id: 'parol', ic: '🌟', n: 'Der erste Sternenfunke', o: 'Maschinenraum', hint: 'Leuchtet erst ganz am Schluss', how: 'Alle 14 Missionen lösen, also auch das Finale.',
+    t: 'Als die Weihnachtsmaschine wieder startete, sprang ein einziger Funke heraus. Professor Frostbart hat ihn in ein Glas gesperrt. Er leuchtet für alle, die Operation Nordpol vollständig gelöst haben.' }
+];
+function artById(id) { return ARTS.filter(function (a) { return a.id === id; })[0]; }
+function hasEgg(id) { return !!(STATE.eggs && STATE.eggs[id]); }
+function eggCount() { return ARTS.filter(function (a) { return hasEgg(a.id); }).length; }
+function findEgg(id) {
+  if (hasEgg(id)) return false;
+  var first = eggCount() === 0;
+  STATE.eggs[id] = today(); saveState();
+  snowBurst();
+  var a = artById(id);
+  modal([
+    h('div', { class: 'incoming', text: '🏺 Geheimes Artefakt gefunden!' }),
+    h('div', { class: 'artbig pop', text: a.ic }),
+    h('h2', { style: 'text-align:center;color:var(--gold);margin:4px 0', text: a.n }),
+    h('div', { style: 'text-align:center', class: 'small muted', text: 'Fundort: ' + a.o }),
+    h('p', { style: 'font-size:19px', text: a.t }),
+    first ? h('div', { class: 'card', style: 'border-color:var(--gold)' }, h('b', { text: '✨ Neu in der Zentrale: deine Artefakte-Vitrine' }), h('p', { class: 'small', text: 'Dort siehst du alle Artefakte, die du gefunden hast, und die Schatten derjenigen, die noch irgendwo versteckt sind.' })) : null
+  ]);
+  var r = (location.hash || '#hub').slice(1);
+  if (r === 'hub' || r === '') setTimeout(render, 50);
+  return true;
+}
+var EGGIDLE = null;
+function openVitrine() {
+  var box = h('div', { class: 'vitrine' });
+  var spider = h('div', { class: 'spider', text: '⏳' });
+  function paint() {
+    box.innerHTML = '';
+    box.appendChild(h('h2', { text: '🏺 Artefakte-Vitrine' }));
+    box.appendChild(h('p', { class: 'small muted', text: eggCount() + ' von ' + ARTS.length + ' geheimen Artefakten aus der Ermittlungszentrale gefunden. Tippe auf einen Schatten für einen Hinweis.' }));
+    var g = h('div', { class: 'vgrid' });
+    ARTS.forEach(function (a) {
+      var f = hasEgg(a.id);
+      var cell = h('button', { type: 'button', class: 'vcell' + (f ? ' found' : '') },
+        h('div', { class: 'vic', text: a.ic }),
+        h('div', { class: 'vn', text: f ? a.n : '? ? ?' }),
+        h('div', { class: 'vo', text: f ? a.o : 'noch verborgen' }));
+      cell.addEventListener('click', function () {
+        if (f) modal([h('div', { class: 'artbig', text: a.ic }), h('h2', { style: 'text-align:center;color:var(--gold)', text: a.n }), h('div', { style: 'text-align:center', class: 'small muted', text: 'Fundort: ' + a.o + ' · gefunden am ' + dayLabel(STATE.eggs[a.id]) }), h('p', { style: 'font-size:18px', text: a.t })]);
+        else toast('🔍 «' + a.hint + '»');
+      });
+      g.appendChild(cell);
+    });
+    box.appendChild(g);
+    box.appendChild(spider);
+  }
+  paint();
+  var m = modal(box);
+  m.classList.add('wide');
+  function arm() {
+    clearTimeout(EGGIDLE);
+    if (hasEgg('spinne')) return;
+    EGGIDLE = setTimeout(function () {
+      if (!document.body.contains(m)) return;
+      spider.classList.add('down');
+      setTimeout(function () { if (document.body.contains(m)) { m.remove(); findEgg('spinne'); } }, 2600);
+    }, 120000);
+  }
+  ['pointerdown', 'scroll', 'keydown'].forEach(function (ev) { m.addEventListener(ev, arm, true); });
+  var obs = setInterval(function () { if (!document.body.contains(m)) { clearTimeout(EGGIDLE); clearInterval(obs); } }, 1000);
+  arm();
+}
+
+/* =========================================================
+   MISSIONSÜBERSICHT (mit versteckter Gurke)
+   ========================================================= */
+function openMissions() {
+  var list = h('div', { class: 'mlist' });
+  for (var i = 1; i <= 14; i++) {
+    (function (id) {
+      var m = MISSIONS[id], st = missionStatus(id), di = dateInfo(m.date);
+      var ic = { locked: '🔒', open: '✦', started: '◐', solved: '✓' }[st];
+      list.appendChild(h('button', { type: 'button', class: 'mrow ' + st, onclick: function () {
+        if (st === 'locked') { toast('🔒 Diese Mission startet am ' + dateLong(m.date) + '.'); return; }
+        md.remove(); go('m' + id);
+      } },
+        h('span', { class: 'mi', text: ic }),
+        h('span', { class: 'md', text: di.wds + ' ' + di.day + '.12.' }),
+        h('span', { class: 'mt', text: st === 'locked' ? '???' : id + '. ' + m.title }),
+        h('span', { class: 'mr', text: st === 'locked' ? m.room : (st === 'solved' ? 'gelöst' : st === 'started' ? 'begonnen' : 'verfügbar') })));
+    })(i);
+  }
+  var pickle = h('button', { type: 'button', class: 'pickle', 'aria-label': 'Handschuh', text: '🧤' });
+  pickle.addEventListener('click', function (e) { e.stopPropagation(); if (!hasEgg('gurke')) { md.remove(); findEgg('gurke'); } });
+  var md = modal([h('h2', { text: '🎯 Missionen' }), h('p', { class: 'small muted', text: solvedCount() + ' von 14 Missionen gelöst.' }), list, pickle]);
+  md.classList.add('wide');
+  md.querySelector('.box').style.position = 'relative';
+}
+
+/* =========================================================
+   ENERGIEKOFFER mit Staub
+   ========================================================= */
+function dustInfo(id) {
+  var d = STATE.dust[id];
+  if (!d) { d = { b: STATE.missions[id].solvedDay || today(), o: 0 }; STATE.dust[id] = d; }
+  var days = Math.max(0, daysBetween(d.b, today()));
+  var lv = Math.min(5, Math.floor(days / 2)) - d.o;
+  return Math.max(0, Math.min(5, lv));
+}
+function dustAny() { for (var i = 1; i <= 13; i++) if (STATE.missions[i].solved && dustInfo(i) >= 2) return true; return false; }
+function openKoffer() {
+  var box = h('div', { class: 'koffer' });
+  function paint() {
+    box.innerHTML = '';
+    box.appendChild(h('h2', { text: '💼 Energiekoffer' }));
+    box.appendChild(h('p', { class: 'small muted', text: 'Hier bewahrst du deine Energiefragmente auf. Mit der Zeit setzt sich Staub darauf. Wische mit dem Finger darüber, damit sie wieder glänzen. Tippe ein Fragment an, um es genau anzuschauen.' }));
+    var inner = h('div', { class: 'kin' });
+    for (var i = 1; i <= 13; i++) {
+      (function (id) {
+        var has = STATE.missions[id].solved;
+        var slot = h('div', { class: 'kslot' + (has ? ' has' : '') });
+        if (!has) { slot.innerHTML = fragSVG(id, { empty: true }); inner.appendChild(slot); return; }
+        var lv = dustInfo(id);
+        slot.innerHTML = fragSVG(id);
+        var dust = h('div', { class: 'dust l' + lv });
+        slot.appendChild(dust);
+        if (lv === 0) slot.classList.add('shine');
+        var st = null;
+        slot.addEventListener('pointerdown', function (e) { st = { x: e.clientX, y: e.clientY, dist: 0, lx: e.clientX, ly: e.clientY, did: false }; try { slot.setPointerCapture(e.pointerId); } catch (x) {} });
+        slot.addEventListener('pointermove', function (e) {
+          if (!st) return;
+          st.dist += Math.abs(e.clientX - st.lx) + Math.abs(e.clientY - st.ly); st.lx = e.clientX; st.ly = e.clientY;
+          if (st.dist > 70) {
+            st.dist = 0; st.did = true;
+            var cur = dustInfo(id);
+            if (cur > 0) {
+              STATE.dust[id].o++;
+              if (dustInfo(id) === 0) STATE.dust[id] = { b: today(), o: 0 };
+              STATE.wipes = (STATE.wipes || 0) + 1; saveState();
+              var nl = dustInfo(id);
+              dust.className = 'dust l' + nl;
+              if (nl === 0) { slot.classList.add('shine'); }
+              if (STATE.wipes >= 25 && !hasEgg('besen')) { st = null; setTimeout(function () { md.remove(); findEgg('besen'); }, 400); }
+            }
+          }
+        });
+        slot.addEventListener('pointerup', function () { if (st && !st.did) modal(fragDetail(id)); st = null; });
+        slot.addEventListener('pointercancel', function () { st = null; });
+        inner.appendChild(slot);
+      })(i);
+    }
+    box.appendChild(h('div', { class: 'case' }, h('div', { class: 'lid', text: 'NORDPOL · ENERGIEFRAGMENTE · STRENG GEHEIM' }), inner));
+    box.appendChild(h('div', { class: 'small muted', style: 'margin-top:8px', text: fragCount() + ' von 13 Fragmenten im Koffer.' }));
+  }
+  paint();
+  var md = modal(box);
+  md.classList.add('wide');
+}
+
+/* ---------- Kacheln rechts in der Zentrale ---------- */
+function sideTiles() {
+  var solved = solvedCount(), frags = fragCount();
+  var g = h('div', { class: 'tiles3' });
+  g.appendChild(h('button', { type: 'button', class: 'stile', onclick: openMissions },
+    h('span', { class: 'sic', text: '🎯' }), h('span', { class: 'sl', text: 'Missionen' }), h('span', { class: 'sv', text: solved + ' / 14' }),
+    h('span', { class: 'track' }, h('span', { class: 'fill', style: 'width:' + (solved / 14 * 100) + '%' }))));
+  var dusty = frags && dustAny();
+  g.appendChild(h('button', { type: 'button', class: 'stile gold', onclick: openKoffer },
+    h('span', { class: 'sic', text: '💼' }), h('span', { class: 'sl', text: 'Energiefragmente' }), h('span', { class: 'sv', text: frags + ' / 13' }),
+    h('span', { class: 'track' }, h('span', { class: 'fill', style: 'width:' + (frags / 13 * 100) + '%' })),
+    dusty ? h('span', { class: 'sbadge', text: '🧽 staubig' }) : null));
+  if (eggCount()) g.appendChild(h('button', { type: 'button', class: 'stile art', onclick: openVitrine },
+    h('span', { class: 'sic', text: '🏺' }), h('span', { class: 'sl', text: 'Artefakte-Vitrine' }), h('span', { class: 'sv', text: eggCount() + ' / ' + ARTS.length }),
+    h('span', { class: 'mini' }, ARTS.map(function (a) { return h('i', { class: hasEgg(a.id) ? 'f' : '', text: a.ic }); }))));
+  return g;
+}
 
 /* =========================================================
    APP: Navigation, Ansichten, Missionsablauf
@@ -2209,10 +2620,12 @@ function teacherBar() {
     unlock,
     h('button', { type: 'button', class: 'btn small', text: 'Lösungsübersicht', onclick: function () { TDRAWER = false; go('loesungen'); } }),
     h('button', { type: 'button', class: 'btn small', text: 'Alle 13 Testfragmente', onclick: function () {
-      for (var i = 1; i <= 13; i++) { var ms = STATE.missions[i]; if (!ms.solved) { ms.solved = true; ms.started = true; ms.solvedAt = new Date().toISOString(); if (MISSIONS[i]._solve) ms.data = MISSIONS[i]._solve(); } }
+      for (var i = 1; i <= 13; i++) { var ms = STATE.missions[i]; if (!ms.solved) { ms.solved = true; ms.started = true; ms.solvedAt = new Date().toISOString(); ms.solvedDay = today(); if (MISSIONS[i]._solve) ms.data = MISSIONS[i]._solve(); } }
       STATE.fragments = []; for (var j = 1; j <= 13; j++) STATE.fragments.push(j);
       saveState(); toast('Alle 13 Fragmente wurden im Test-Spielstand gesetzt.'); render();
     } }),
+    h('button', { type: 'button', class: 'btn small', text: 'Alle Artefakte', onclick: function () { ARTS.forEach(function (a) { STATE.eggs[a.id] = today(); }); saveState(); toast('Alle Artefakte gesetzt.'); render(); } }),
+    h('button', { type: 'button', class: 'btn small', text: 'Staub +4 Tage', onclick: function () { for (var i = 1; i <= 13; i++) if (STATE.missions[i].solved) { dustInfo(i); STATE.dust[i].b = addDays(STATE.dust[i].b, -4); } saveState(); toast('Staub: alle Fragmente 4 Tage älter.'); render(); } }),
     h('button', { type: 'button', class: 'btn small danger', text: 'Test-Spielstand zurücksetzen', onclick: function () {
       if (!confirm('Test-Spielstand wirklich zurücksetzen? (Der Spielstand der Kinder ist davon nicht betroffen.)')) return;
       var t = STATE.teacher; STATE = freshState(); STATE.teacher = t; saveState(); TDRAWER = false; go('hub');
@@ -2239,9 +2652,7 @@ function unreadLogs() { return logList().filter(function (e) { return STATE.read
 function markRead(id) { if (STATE.read.indexOf(id) < 0) { STATE.read.push(id); saveState(); } }
 function logDate(e) {
   var iso = e.date;
-  if (e.after && STATE.missions[e.after].solvedAt) {
-    try { var dt = new Date(STATE.missions[e.after].solvedAt); iso = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0'); } catch (x) {}
-  }
+  if (e.after && STATE.missions[e.after].solvedDay) iso = STATE.missions[e.after].solvedDay;
   if (e.egg) return 'streng geheim';
   if (iso < '2026-12-01') return 'vor dem Einsatz';
   var p = iso.split('-');
@@ -2254,12 +2665,7 @@ function eggTap() {
   EGG.t = now; EGG.n++;
   if (EGG.n >= 5) {
     EGG.n = 0;
-    var first = !STATE.egg;
-    STATE.egg = true; saveState();
-    snowBurst();
-    var e = LOG.filter(function (x) { return x.egg; })[0];
-    if (first) { STATE.read = STATE.read.filter(function (x) { return x !== 'egg'; }); saveState(); }
-    showNews([e], function () { render(); });
+    if (!findEgg('kristall')) { snowBurst(); toast('❄ Der Kristall ist bereits in deiner Vitrine.'); }
   }
 }
 function snowBurst() {
@@ -2339,23 +2745,13 @@ function maybeNews() {
 
 /* ---------- Agentenausweis (erster Start) ---------- */
 function viewOnboarding(root) {
-  var inp = h('input', { class: 'input-big', type: 'text', maxlength: '16', autocomplete: 'off', spellcheck: 'false', placeholder: 'Deckname', 'aria-label': 'Deckname', value: '' });
-  inp.style.textTransform = 'none';
-  var sug = h('div', { class: 'pick', style: 'justify-content:center' });
-  DECKNAMEN.forEach(function (n) { sug.appendChild(h('button', { type: 'button', text: n, onclick: function () { inp.value = n; } })); });
-  var err = h('div', { class: 'small', style: 'color:var(--red);min-height:22px;margin-top:6px' });
-  function start() {
-    var v = String(inp.value || '').replace(/[^A-Za-zÄÖÜäöüÉÈéèàçß \-]/g, '').trim().slice(0, 16);
-    if (v.length < 2) { err.textContent = 'Wähle zuerst einen Decknamen.'; return; }
-    STATE.agent = v; saveState(); render();
-  }
-  root.appendChild(h('div', { class: 'onb' }, h('div', { class: 'idcard' },
+  var again = !!STATE.agent;
+  root.appendChild(h('div', { class: 'onb' }, h('div', { class: 'idcard wide' },
     h('div', { class: 't2', text: 'Geheime Ermittlungszentrale am Nordpol' }),
     h('h1', { html: 'Operation <span>Nordpol</span>' }),
-    h('div', { class: 'badge-id', text: '🪪 Agentenausweis' }),
-    h('p', { text: 'Bevor du ins Spezialteam aufgenommen wirst, brauchst du einen Decknamen. Echte Namen sind am Nordpol streng geheim.' }),
-    inp, h('div', { class: 'small muted', style: 'margin:10px 0 6px', text: 'Vorschläge:' }), sug, err,
-    h('button', { type: 'button', class: 'btn primary', style: 'font-size:20px;min-height:58px;margin-top:8px', text: 'Einsatz starten ▶', onclick: start }))));
+    h('div', { class: 'badge-id', text: again ? '🪪 Neuer Agentenausweis' : '🪪 Agentenausweis' }),
+    h('p', { text: again ? 'Die Einsatzleitung stellt neue Ausweise aus. Setze deinen Decknamen aus zwei Teilen zusammen. Deine Missionen und Fragmente bleiben erhalten.' : 'Bevor du ins Spezialteam aufgenommen wirst, brauchst du einen Decknamen. Setze ihn aus zwei Teilen zusammen. Echte Namen sind am Nordpol streng geheim.' }),
+    namePicker('', function (n) { STATE.agent = n; STATE.lastRoll = today(); saveState(); render(); }))));
 }
 
 /* ---------- Ermittlungszentrale ---------- */
@@ -2375,9 +2771,10 @@ function doorEl(id, cur) {
   return b;
 }
 function viewHub(root) {
-  if (!STATE.agent) { viewOnboarding(root); return; }
+  if (!validName(STATE.agent)) { viewOnboarding(root); return; }
+  if (solvedCount() === 14 && !hasEgg('parol')) setTimeout(function () { findEgg('parol'); }, 600);
   var solved = solvedCount(), frags = fragCount(), cur = currentMission();
-  var agent = h('div', { class: 'agentchip' }, (STATE.egg ? '❄ ' : '🕵️ '), h('b', { text: STATE.agent }), STATE.egg ? h('span', { class: 'eggbadge', text: 'Schneeflocken-Agent' }) : null);
+  var agent = h('button', { type: 'button', class: 'agentchip', 'aria-label': 'Agentenausweis von ' + STATE.agent, onclick: openIdCard }, '🪪 ', h('b', { text: STATE.agent }));
   root.appendChild(appBar({ hub: true, titleHtml: 'Operation <span>Nordpol</span>', extra: agent }));
   var sc = h('main', { class: 'screen hub' });
 
@@ -2402,22 +2799,24 @@ function viewHub(root) {
   sc.appendChild(cal);
 
   var side = h('aside', { class: 'side' });
-  side.appendChild(h('div', { class: 'panel prog' },
-    h('div', { class: 'pbar' }, h('div', { class: 'lbl' }, h('span', { text: 'Missionen' }), h('span', { text: solved + ' / 14' })), h('div', { class: 'track' }, h('div', { class: 'fill', style: 'width:' + (solved / 14 * 100) + '%' }))),
-    h('div', { class: 'pbar gold' }, h('div', { class: 'lbl' }, h('span', { text: 'Energiefragmente' }), h('span', { text: frags + ' / 13' })), h('div', { class: 'track' }, h('div', { class: 'fill', style: 'width:' + (frags / 13 * 100) + '%' })))));
+  side.appendChild(sideTiles());
 
   var logs = logList().slice().reverse();
   var lp = h('div', { class: 'panel logprev' },
     h('div', { class: 'row', style: 'justify-content:space-between;flex:none' }, h('h3', { text: '📡 Logbuch' }), h('button', { type: 'button', class: 'btn small ghost', text: 'Alle Nachrichten', onclick: function () { go('logbuch'); } })));
   var ll = h('div', { class: 'scroll', style: 'flex:1;min-height:0' });
-  logs.slice(0, 4).forEach(function (e) { ll.appendChild(logItem(e, function () { LOGSEL = e.id; go('logbuch'); })); });
+  logs.slice(0, 6).forEach(function (e) { ll.appendChild(logItem(e, function () { LOGSEL = e.id; go('logbuch'); })); });
   lp.appendChild(ll);
   side.appendChild(lp);
 
-  side.appendChild(h('div', { class: 'panel fragp' }, h('h3', { text: '💎 Energiefragmente' }), collectionGrid(true)));
   sc.appendChild(side);
   root.appendChild(sc);
-  setTimeout(maybeNews, 450);
+  setTimeout(function () {
+    if (document.querySelector('.modal')) { maybeNews(); return; }
+    var tt = timeTravelCheck();
+    if (!tt) { maybeNews(); return; }
+    var iv = setInterval(function () { if (!document.body.contains(tt)) { clearInterval(iv); maybeNews(); } }, 300);
+  }, 450);
 }
 function logItem(e, onclick) {
   var s = SENDERS[e.from] || SENDERS.pol;
@@ -2550,11 +2949,12 @@ function viewMission(root, id) {
     },
     solve: function () {
       if (ms.solved) return;
-      ms.solved = true; ms.solvedAt = new Date().toISOString();
+      ms.solved = true; ms.solvedAt = new Date().toISOString(); ms.solvedDay = today();
       if (id <= 13 && STATE.fragments.indexOf(id) < 0) STATE.fragments.push(id);
+      if (id <= 13) STATE.dust[id] = { b: today(), o: 0 };
       saveState();
       STEP[id] = 3; FRESH = id;
-      if (m.final) finaleShow(function () { render(); });
+      if (m.final) finaleShow(function () { render(); if (solvedCount() === 14) setTimeout(function () { findEgg('parol'); }, 900); });
       else { snowBurst(); render(); }
     }
   };
@@ -2591,7 +2991,7 @@ function viewMission(root, id) {
     sb.appendChild(h('div', { class: 'row' },
       m._solve && !ms.solved ? h('button', { type: 'button', class: 'btn small', text: 'Lösung einsetzen', onclick: function () { ms.data = m._solve(); saveState(); render(); } }) : null,
       !ms.solved ? h('button', { type: 'button', class: 'btn small', text: 'Als gelöst markieren', onclick: function () { if (m.final && fragCount() < 13) { toast('Zuerst alle 13 Testfragmente setzen.'); return; } api.solve(); } }) : null,
-      h('button', { type: 'button', class: 'btn small danger', text: 'Mission zurücksetzen', onclick: function () { STATE.missions[id] = { started: false, solved: false, attempts: 0, hints: 0, data: null, solvedAt: null }; if (id <= 13) STATE.fragments = STATE.fragments.filter(function (x) { return x !== id; }); STEP[id] = 2; saveState(); render(); } })));
+      h('button', { type: 'button', class: 'btn small danger', text: 'Mission zurücksetzen', onclick: function () { STATE.missions[id] = { started: false, solved: false, attempts: 0, hints: 0, data: null, solvedAt: null, solvedDay: null }; if (id <= 13) STATE.fragments = STATE.fragments.filter(function (x) { return x !== id; }); STEP[id] = 2; saveState(); render(); } })));
     left.appendChild(sb);
   }
   sc.appendChild(h('div', { class: 'split' }, left, h('div', { class: 'panel scroll stagep m' + id }, puzzle)));
@@ -2664,7 +3064,7 @@ function finaleDone(fresh) {
   cert.appendChild(h('div', { class: 'seal', html: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#f3c552" stroke="#8a6410" stroke-width="3"/><circle cx="50" cy="50" r="36" fill="none" stroke="#8a6410" stroke-width="1.5" stroke-dasharray="3 3"/><polygon points="50,18 58,40 82,41 63,55 70,78 50,64 30,78 37,55 18,41 42,40" fill="#fff8dc" stroke="#8a6410" stroke-width="1.5"/></svg>' }));
   cert.appendChild(h('div', { style: 'font-size:17px', text: 'Auszeichnung als' }));
   cert.appendChild(titleEl);
-  cert.appendChild(h('div', { class: 'certname', text: 'Deckname: ' + (STATE.agent || 'Spezialteam') + (STATE.egg ? ' ❄' : '') }));
+  cert.appendChild(h('div', { class: 'certname', text: 'Deckname: ' + (STATE.agent || 'Spezialteam') + (eggCount() ? ' ' + ARTS.filter(function (a) { return hasEgg(a.id); }).map(function (a) { return a.ic; }).join('') : '') }));
   cert.appendChild(h('p', { style: 'font-size:16px;max-width:460px;margin:8px auto', text: 'für herausragende Ermittlungsarbeit bei der Operation Nordpol: 13 Energiefragmente gefunden, alle Codes geknackt und die Weihnachtsmaschine wieder gestartet.' }));
   cert.appendChild(h('div', { style: 'margin-top:10px;font-style:italic;font-size:15px', text: 'Nordpol, 18. Dezember 2026 · Professor Frostbart und Kommandantin Polaris' }));
   setTitle(STATE.certTitle && titles.indexOf(STATE.certTitle) >= 0 ? STATE.certTitle : titles[0]);
@@ -2684,9 +3084,9 @@ function finaleDone(fresh) {
 
 /* ---------- Einstellungen ---------- */
 function viewSettings(root) {
-  var dn = h('input', { class: 'input-big', type: 'text', maxlength: '16', value: STATE.agent || '', 'aria-label': 'Deckname', style: 'text-transform:none;max-width:280px' });
-  root.appendChild(h('div', { class: 'card' }, h('h2', { text: '🕵️ Deckname' }),
-    h('div', { class: 'row' }, dn, h('button', { type: 'button', class: 'btn', text: 'Speichern', onclick: function () { var v = String(dn.value || '').replace(/[^A-Za-zÄÖÜäöüÉÈéèàçß \-]/g, '').trim().slice(0, 16); if (v.length < 2) { toast('Der Deckname braucht mindestens 2 Buchstaben.'); return; } STATE.agent = v; saveState(); toast('Deckname gespeichert.'); render(); } }))));
+  root.appendChild(h('div', { class: 'card' }, h('h2', { text: '🪪 Deckname' }),
+    h('p', {}, 'Dein Deckname: ', h('b', { text: STATE.agent || '' })),
+    h('button', { type: 'button', class: 'btn', text: 'Agentenausweis öffnen', onclick: openIdCard })));
   function tog(label, key) {
     var sw = h('button', { type: 'button', class: 'switch' + (STATE.settings[key] ? ' on' : ''), role: 'switch', 'aria-checked': STATE.settings[key] ? 'true' : 'false', 'aria-label': label });
     sw.addEventListener('click', function () { STATE.settings[key] = !STATE.settings[key]; saveState(); applySettings(); render(); });
@@ -2762,6 +3162,10 @@ function viewSolutions(root) {
       h('td', { text: m.est })));
   }
   root.appendChild(h('div', { class: 'card' }, h('h2', { text: '🧑‍🏫 Lösungsübersicht für die Lehrperson' }), h('div', { style: 'overflow-x:auto' }, t)));
+  var at = h('table', { class: 'ov' }, h('tr', {}, h('th', { text: '' }), h('th', { text: 'Artefakt' }), h('th', { text: 'So erhält man es' }), h('th', { text: 'Hinweis in der Vitrine' })));
+  ARTS.forEach(function (a) { at.appendChild(h('tr', {}, h('td', { style: 'font-size:28px', text: a.ic }), h('td', {}, h('b', { text: a.n }), h('div', { class: 'small muted', text: 'Fundort: ' + a.o })), h('td', { text: a.how }), h('td', { text: '«' + a.hint + '»' }))); });
+  root.appendChild(h('div', { class: 'card' }, h('h2', { text: '🏺 Geheime Artefakte' }), h('p', { class: 'small', text: 'Die Vitrine erscheint in der Zentrale, sobald das erste Artefakt gefunden ist. Deckname würfeln ist nur alle 48 Stunden möglich, ab dem 18.12. ist die Namenswahl wieder frei.' }), h('div', { style: 'overflow-x:auto' }, at)));
+  root.appendChild(h('div', { class: 'card' }, h('h2', { text: '⏰ Datum' }), h('p', { class: 'small', text: 'Die Türchen richten sich nach der Uhrzeit des GitHub-Servers, nicht nach der Uhr des iPads. Ohne Internet gilt der zuletzt bestätigte Tag. Im Testmodus lässt sich das Datum weiterhin simulieren.' })));
 }
 
 /* ---------- Router ---------- */
@@ -2808,6 +3212,12 @@ function init() {
   if (TEACHER) document.title = '[TEST] ' + document.title;
   window.addEventListener('hashchange', render);
   render();
+  syncTime(function () { render(); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible') return;
+    var before = today();
+    syncTime(function () { if (today() !== before) render(); else { var r = (location.hash || '#hub').slice(1); if ((r === 'hub' || r === '') && !document.querySelector('.modal')) timeTravelCheck(); } });
+  });
   if (window.__storeFail) showStoreError();
   var lastDay = today();
   setInterval(function () { var t = today(); if (t !== lastDay) { lastDay = t; var r = (location.hash || '#hub').slice(1); if (r === 'hub' || r === '') render(); } }, 60000);
