@@ -702,6 +702,49 @@ body.reduce .kslot.shine::after{animation:none;opacity:0}
 .spider.down{top:30%}
 .artbig{font-size:110px;text-align:center;line-height:1.15;filter:drop-shadow(0 0 22px rgba(255,220,140,.6))}
 @media (max-width:1140px){.ngrid button{font-size:15px}.vcell{min-height:130px}.vcell .vic{font-size:48px}}
+
+/* ---------- Stempel für den Decknamen ---------- */
+.idcard.wide .nprev b{font-size:30px;min-height:38px}
+.stampbase{margin:4px auto 0;display:inline-block;background:linear-gradient(180deg,#3a2414,#22140a);border-radius:26px;padding:10px 18px 16px;box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 10px 26px rgba(0,0,0,.5);border:3px solid #120a04}
+.stamplab{font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#d9b98a;margin-bottom:6px}
+.stampface{display:flex;gap:10px;align-items:flex-end;background:linear-gradient(180deg,#9aa1ab,#5b616b);padding:8px;border-radius:16px;box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
+.wcol .wl{font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#1c2230;text-align:center;margin-bottom:4px}
+.sdiv{width:6px;align-self:stretch;border-radius:3px;background:linear-gradient(90deg,#2a2f38,#8a919c,#2a2f38)}
+.swheel{position:relative;width:216px;height:280px;border-radius:12px;overflow:hidden;background:linear-gradient(90deg,#4a505a,#b9bfc8 12%,#eef1f5 50%,#b9bfc8 88%,#4a505a);box-shadow:inset 0 0 18px rgba(0,0,0,.55)}
+.wlist{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;padding:112px 0;box-sizing:border-box;scrollbar-width:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(180deg,transparent,#000 32%,#000 68%,transparent);touch-action:pan-y}
+.wlist::-webkit-scrollbar{display:none}
+.witem{height:56px;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;font-family:"Courier New",Courier,monospace;font-weight:900;font-size:25px;letter-spacing:.06em;color:#39404c;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.witem.on{color:#b3261e;text-shadow:0 0 1px rgba(179,38,30,.4)}
+.wband{position:absolute;left:0;right:0;top:112px;height:56px;pointer-events:none;border-top:2px solid rgba(20,24,32,.45);border-bottom:2px solid rgba(20,24,32,.45);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(179,38,30,.07))}
+.rim{position:absolute;top:0;bottom:0;width:12px;pointer-events:none;background:repeating-linear-gradient(0deg,#5d636d 0 3px,#d5d9df 3px 6px);box-shadow:inset 0 0 4px rgba(0,0,0,.6)}
+.rim.l{left:0}.rim.r{right:0}
+
+/* Agentenausweis mit Stempelabdruck */
+.agentcard{position:relative;width:min(640px,92vw);margin:6px auto 10px;background:linear-gradient(180deg,#f7f2e6,#e8dfc6);color:#2a2418;border-radius:16px;padding:14px 18px 18px;box-shadow:0 10px 30px rgba(0,0,0,.45);text-align:left}
+.agentcard .ah{letter-spacing:.14em;font-size:11px;font-weight:900;color:#5a4a2a;border-bottom:2px solid #c9b88f;padding-bottom:6px}
+.agentcard .ab{display:grid;grid-template-columns:92px minmax(0,1fr) 230px;gap:14px;margin-top:12px;align-items:stretch}
+.agentcard .sfield{position:relative;border:2px dashed #c2b490;border-radius:12px;display:flex;align-items:center;justify-content:center;min-height:120px}
+.agentcard .sfl{position:absolute;top:4px;left:0;right:0;text-align:center;font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#a8976f}
+.agentcard .ph{height:108px;border-radius:10px;background:#d8cdb1;display:flex;align-items:center;justify-content:center;font-size:54px;box-shadow:inset 0 0 0 2px #c2b490}
+.agentcard .fl{font-size:11px;color:#7a6a48;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.agentcard .fv{font-size:18px;font-weight:800;margin-bottom:5px;font-family:"Courier New",Courier,monospace}
+.imprint{position:relative;transform:rotate(-10deg);max-width:210px;border:4px solid #c0392b;outline:2px solid #c0392b;outline-offset:3px;color:#c0392b;padding:4px 12px;border-radius:8px;text-align:center;font-family:"Courier New",Courier,monospace;font-weight:900;opacity:0;mix-blend-mode:multiply;background:rgba(255,255,255,.05)}
+.imprint .in{font-size:21px;word-break:break-word;letter-spacing:.05em;line-height:1.15}
+.imprint .ig{font-size:10px;letter-spacing:.2em}
+.agentcard.inked .imprint{opacity:.88;animation:ink .35s ease-out}
+.agentcard.still .imprint{animation:none}
+@keyframes ink{from{transform:rotate(-10deg) scale(1.5);opacity:0}to{transform:rotate(-10deg) scale(1);opacity:.88}}
+.agentcard.hit{animation:hit .35s}
+@keyframes hit{30%{transform:translateY(7px) scale(.985)}}
+.sdrop{position:absolute;left:50%;margin-left:-65px;bottom:38px;width:130px;height:190px;z-index:3;pointer-events:none;display:flex;flex-direction:column;align-items:center;transform:translateY(-120vh);animation:sdrop 1.25s ease-in-out forwards}
+.sdrop .knob{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c98a4f,#6b3d17);box-shadow:0 4px 8px rgba(0,0,0,.4)}
+.sdrop .neck{width:22px;height:46px;background:linear-gradient(90deg,#5a3415,#b07040,#5a3415)}
+.sdrop .blk{width:130px;height:60px;border-radius:10px;background:linear-gradient(180deg,#a8683a,#6b3d17);box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.sdrop .rub{width:120px;height:12px;border-radius:0 0 6px 6px;background:#c0392b}
+@keyframes sdrop{0%{transform:translateY(-120vh)}42%{transform:translateY(0)}58%{transform:translateY(0)}100%{transform:translateY(-120vh)}}
+#stampshow{position:fixed;inset:0;z-index:92;background:rgba(4,8,20,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;overflow:hidden}
+@media (max-height:780px){.swheel{height:224px}.wlist{padding:84px 0}.wband{top:84px}.idcard.wide{padding:12px 18px}.idcard.wide h1{font-size:28px}}
+.modal .agentcard{width:100%;margin:6px 0 10px}
 </style>
 </head>
 <body>
@@ -2243,8 +2286,8 @@ function timeTravelCheck() {
 /* =========================================================
    DECKNAMEN aus zwei Wortteilen
    ========================================================= */
-var NAME_A = ['Schnee', 'Frost', 'Stern', 'Eis', 'Nord', 'Glitzer', 'Zimt', 'Polar', 'Winter', 'Funkel', 'Tannen', 'Mond'];
-var NAME_B = ['fuchs', 'falke', 'wolf', 'eule', 'flocke', 'bär', 'luchs', 'hase', 'zapfen', 'schweif', 'kristall', 'glocke'];
+var NAME_A = ['Schnee', 'Frost', 'Stern', 'Eis', 'Nord', 'Glitzer', 'Zimt', 'Polar', 'Winter', 'Funkel', 'Tannen', 'Mond', 'Silber', 'Nebel', 'Kerzen', 'Sturm', 'Nacht'];
+var NAME_B = ['fuchs', 'falke', 'wolf', 'eule', 'flocke', 'bär', 'luchs', 'hase', 'zapfen', 'schweif', 'kristall', 'glocke', 'stern', 'adler', 'rabe', 'licht', 'robbe'];
 function validName(n) {
   n = String(n || '');
   return NAME_A.some(function (a) { return n.indexOf(a) === 0 && NAME_B.indexOf(n.slice(a.length)) >= 0; });
@@ -2268,39 +2311,81 @@ var FREE_DAY = '2026-12-18';
 function nextRollDay() { return STATE.lastRoll ? addDays(STATE.lastRoll, 2) : today(); }
 function canRoll() { return today() >= nextRollDay(); }
 
+function splitName(n) {
+  n = String(n || '');
+  for (var i = 0; i < NAME_A.length; i++) { var j = NAME_B.indexOf(n.slice(NAME_A[i].length)); if (n.indexOf(NAME_A[i]) === 0 && j >= 0) return [i, j]; }
+  return null;
+}
+var IH = 56;
+function stampWheel(items, idx, onChange) {
+  var list = h('div', { class: 'wlist' });
+  items.forEach(function (t) { list.appendChild(h('div', { class: 'witem', text: t.toUpperCase() })); });
+  var wrap = h('div', { class: 'swheel' }, list, h('div', { class: 'wband' }), h('div', { class: 'rim l' }), h('div', { class: 'rim r' }));
+  var cur = idx;
+  function mark() { Array.prototype.forEach.call(list.children, function (c, i) { c.classList.toggle('on', i === cur); }); }
+  list.addEventListener('scroll', function () {
+    var i = Math.max(0, Math.min(items.length - 1, Math.round(list.scrollTop / IH)));
+    if (i !== cur) { cur = i; mark(); onChange(i); }
+  });
+  list.addEventListener('click', function (e) { var it = e.target.closest('.witem'); if (it) wrap.setIdx(Array.prototype.indexOf.call(list.children, it), true); });
+  wrap.setIdx = function (i, smooth) { cur = i; mark(); onChange(i); try { list.scrollTo({ top: i * IH, behavior: smooth && STATE.settings.motion ? 'smooth' : 'auto' }); } catch (e) { list.scrollTop = i * IH; } };
+  wrap.init = function () { list.scrollTop = cur * IH; mark(); };
+  return wrap;
+}
+function agentCard(name, opts) {
+  opts = opts || {};
+  return h('div', { class: 'agentcard' + (opts.inked ? ' inked still' : '') },
+    h('div', { class: 'ah', text: 'AGENTENAUSWEIS · GEHEIME ERMITTLUNGSZENTRALE AM NORDPOL' }),
+    h('div', { class: 'ab' },
+      h('div', { class: 'ph', text: '🕵️' }),
+      h('div', {},
+        h('div', { class: 'fl', text: 'Deckname' }), h('div', { class: 'fv', text: name }),
+        h('div', { class: 'fl', text: 'Einheit' }), h('div', { class: 'fv', text: 'Spezialteam Nordpol' }),
+        h('div', { class: 'fl', text: 'Gültig' }), h('div', { class: 'fv', text: 'Dezember 2026' })),
+      h('div', { class: 'sfield' }, h('div', { class: 'sfl', text: 'Stempel der Einsatzleitung' }),
+        h('div', { class: 'imprint' }, h('div', { class: 'ig', text: '❄ GEPRÜFT ❄' }), h('div', { class: 'in', text: name.toUpperCase() }), h('div', { class: 'ig', text: 'NORDPOL' })),
+        opts.anim ? h('div', { class: 'sdrop' }, h('div', { class: 'knob' }), h('div', { class: 'neck' }), h('div', { class: 'blk' }), h('div', { class: 'rub' })) : null)));
+}
+function stampShow(name, done) {
+  var motion = STATE.settings.motion;
+  var card = agentCard(name, { anim: motion });
+  var btn = h('button', { type: 'button', class: 'btn primary', style: 'font-size:20px;min-height:56px;padding:10px 28px;visibility:hidden', text: 'Weiter ▶', onclick: function () { ov.remove(); done(); } });
+  var ov = h('div', { id: 'stampshow' }, h('div', { class: 'showline', text: motion ? 'Der Ausweis wird gestempelt …' : 'Dein Agentenausweis' }), card, btn);
+  document.body.appendChild(ov);
+  if (!motion) { card.classList.add('inked'); btn.style.visibility = 'visible'; return; }
+  setTimeout(function () { card.classList.add('inked', 'hit'); snowBurst(); }, 620);
+  setTimeout(function () { ov.querySelector('.showline').textContent = 'Willkommen im Spezialteam, ' + name + '!'; btn.style.visibility = 'visible'; }, 1500);
+}
 function namePicker(initial, onDone, btnText) {
-  var sel = { a: null, b: null };
-  if (validName(initial)) { NAME_A.forEach(function (a) { if (initial.indexOf(a) === 0 && NAME_B.indexOf(initial.slice(a.length)) >= 0) { sel.a = a; sel.b = initial.slice(a.length); } }); }
-  var wrap = h('div', { class: 'npick' });
-  function paint() {
-    wrap.innerHTML = '';
-    var prev = sel.a && sel.b ? sel.a + sel.b : (sel.a || '…') + (sel.b || '…');
-    wrap.appendChild(h('div', { class: 'nprev' }, h('span', { class: 'small muted', text: 'Dein Deckname' }), h('b', { text: prev })));
-    var cols = h('div', { class: 'ncols' });
-    [['Teil 1', NAME_A, 'a'], ['Teil 2', NAME_B, 'b']].forEach(function (c) {
-      var g = h('div', { class: 'ngrid' });
-      c[1].forEach(function (w) {
-        g.appendChild(h('button', { type: 'button', class: sel[c[2]] === w ? 'on' : '', text: c[2] === 'b' ? w : w + '…', onclick: function () { sel[c[2]] = w; paint(); } }));
-      });
-      cols.appendChild(h('div', {}, h('div', { class: 'nlab', text: c[0] }), g));
-    });
-    wrap.appendChild(cols);
-    wrap.appendChild(h('div', { class: 'row', style: 'justify-content:center;margin-top:12px' },
-      h('button', { type: 'button', class: 'btn', text: '🎲 Zufall', onclick: function () { var n = randomName(sel.a && sel.b ? sel.a + sel.b : ''); NAME_A.forEach(function (a) { if (n.indexOf(a) === 0 && NAME_B.indexOf(n.slice(a.length)) >= 0) { sel.a = a; sel.b = n.slice(a.length); } }); paint(); } }),
-      h('button', { type: 'button', class: 'btn primary', style: 'font-size:19px;min-height:54px', disabled: !(sel.a && sel.b), text: btnText || 'Einsatz starten ▶', onclick: function () { if (sel.a && sel.b) onDone(sel.a + sel.b); } })));
-  }
-  paint();
+  var sp = splitName(initial) || [Math.floor(Math.random() * NAME_A.length), Math.floor(Math.random() * NAME_B.length)];
+  var sel = { a: sp[0], b: sp[1] };
+  var prev = h('b');
+  function upd() { prev.textContent = NAME_A[sel.a] + NAME_B[sel.b]; }
+  var wa = stampWheel(NAME_A, sel.a, function (i) { sel.a = i; upd(); });
+  var wb = stampWheel(NAME_B, sel.b, function (i) { sel.b = i; upd(); });
+  var stamp = h('div', { class: 'stampbase' },
+    h('div', { class: 'stamplab', text: 'Stempel von unten · Räder nach oben oder unten wischen' }),
+    h('div', { class: 'stampface' }, h('div', { class: 'wcol' }, h('div', { class: 'wl', text: 'Vorne' }), wa), h('div', { class: 'sdiv' }), h('div', { class: 'wcol' }, h('div', { class: 'wl', text: 'Hinten' }), wb)));
+  var wrap = h('div', { class: 'npick' },
+    h('div', { class: 'nprev' }, h('span', { class: 'small muted', text: 'Dein Deckname' }), prev),
+    stamp,
+    h('div', { class: 'row', style: 'justify-content:center;margin-top:12px' },
+      h('button', { type: 'button', class: 'btn', text: '🎲 Räder drehen', onclick: function () { wa.setIdx(Math.floor(Math.random() * NAME_A.length), true); wb.setIdx(Math.floor(Math.random() * NAME_B.length), true); } }),
+      h('button', { type: 'button', class: 'btn primary', style: 'font-size:19px;min-height:54px', text: btnText || '✓ Stempeln', onclick: function () { var n = NAME_A[sel.a] + NAME_B[sel.b]; stampShow(n, function () { onDone(n); }); } })));
+  upd();
+  setTimeout(function () { wa.init(); wb.init(); }, 30);
   return wrap;
 }
 
 function openIdCard() {
   var box = h('div');
   var m = modal(box);
+  m.classList.add('wide');
   function paint() {
     box.innerHTML = '';
     var t = today();
     box.appendChild(h('div', { class: 'idhead' }, h('div', { class: 'badge-id', text: '🪪 Agentenausweis' }), h('div', { class: 'small muted', text: 'Geheime Ermittlungszentrale am Nordpol' })));
-    box.appendChild(h('div', { class: 'idname', text: STATE.agent }));
+    box.appendChild(agentCard(STATE.agent, { inked: true }));
     var found = eggCount();
     box.appendChild(h('div', { class: 'idstats' },
       h('span', { text: '✓ ' + solvedCount() + ' Missionen' }), h('span', { text: '💎 ' + fragCount() + ' Fragmente' }), found ? h('span', { text: '🏺 ' + found + ' Artefakte' }) : null));
@@ -2312,7 +2397,7 @@ function openIdCard() {
         h('button', { type: 'button', class: 'btn primary', text: '✏️ Deckname frei wählen', onclick: function () {
           box.innerHTML = '';
           box.appendChild(h('h3', { text: '✏️ Wähle deinen Decknamen' }));
-          box.appendChild(namePicker(STATE.agent, function (n) { STATE.agent = n; saveState(); toast('Neuer Deckname: ' + n); m.remove(); render(); }, 'Speichern ✓'));
+          box.appendChild(namePicker(STATE.agent, function (n) { STATE.agent = n; saveState(); m.remove(); render(); }, '✓ Neu stempeln'));
         } })));
       return;
     }
@@ -2323,9 +2408,9 @@ function openIdCard() {
         h('button', { type: 'button', class: 'btn', text: '🎲 Würfeln', onclick: function () {
           var old = STATE.agent;
           STATE.agent = randomName(old); STATE.lastRoll = t; STATE.rolls = (STATE.rolls || 0) + 1; saveState();
-          paint();
+          m.remove();
           toast('🎲 Die Würfel sind gefallen: Aus ' + old + ' wird ' + STATE.agent + '!');
-          if (STATE.rolls >= 2) setTimeout(function () { findEgg('julbock'); }, 900);
+          stampShow(STATE.agent, function () { render(); if (STATE.rolls >= 2) setTimeout(function () { findEgg('julbock'); }, 300); });
         } })));
     } else {
       box.appendChild(h('div', { class: 'card' }, h('b', { text: '🎲 Der Würfel ruht sich aus' }),
@@ -2750,8 +2835,8 @@ function viewOnboarding(root) {
     h('div', { class: 't2', text: 'Geheime Ermittlungszentrale am Nordpol' }),
     h('h1', { html: 'Operation <span>Nordpol</span>' }),
     h('div', { class: 'badge-id', text: again ? '🪪 Neuer Agentenausweis' : '🪪 Agentenausweis' }),
-    h('p', { text: again ? 'Die Einsatzleitung stellt neue Ausweise aus. Setze deinen Decknamen aus zwei Teilen zusammen. Deine Missionen und Fragmente bleiben erhalten.' : 'Bevor du ins Spezialteam aufgenommen wirst, brauchst du einen Decknamen. Setze ihn aus zwei Teilen zusammen. Echte Namen sind am Nordpol streng geheim.' }),
-    namePicker('', function (n) { STATE.agent = n; STATE.lastRoll = today(); saveState(); render(); }))));
+    h('p', { text: again ? 'Die Einsatzleitung stellt neue Ausweise aus. Stelle deinen Decknamen am Stempel ein. Deine Missionen und Fragmente bleiben erhalten.' : 'Bevor du ins Spezialteam aufgenommen wirst, brauchst du einen Decknamen. Stelle ihn an den beiden Rädern des Stempels ein. Echte Namen sind am Nordpol streng geheim.' }),
+    namePicker(STATE.agent, function (n) { STATE.agent = n; STATE.lastRoll = today(); saveState(); render(); }))));
 }
 
 /* ---------- Ermittlungszentrale ---------- */
