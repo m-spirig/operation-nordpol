@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0a1530">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Nordpol">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -745,6 +745,57 @@ body.reduce .kslot.shine::after{animation:none;opacity:0}
 #stampshow{position:fixed;inset:0;z-index:92;background:rgba(4,8,20,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;overflow:hidden}
 @media (max-height:780px){.swheel{height:224px}.wlist{padding:84px 0}.wband{top:84px}.idcard.wide{padding:12px 18px}.idcard.wide h1{font-size:28px}}
 .modal .agentcard{width:100%;margin:6px 0 10px}
+
+/* ---------- Version 3: Ränder, Ausweis-Stufen ---------- */
+.appbar{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:10px}
+.screen{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.agentcard{overflow:hidden}
+.agentcard .ph span{font-size:56px;filter:brightness(0);opacity:.55}
+.agentcard .shimmer{display:none}
+.agentcard .nextr{margin-top:10px;font-size:12px;font-weight:800;letter-spacing:.04em;opacity:.75;text-align:center}
+.agentcard>*{position:relative;z-index:1}
+.agentcard .shimmer{position:absolute;inset:0;z-index:0;pointer-events:none}
+/* Stufe 1: zerfranster Papierzettel */
+.agentcard.t1{background:radial-gradient(circle at 80% 20%,rgba(150,120,70,.18),transparent 30%),radial-gradient(circle at 15% 85%,rgba(150,120,70,.15),transparent 25%),#efe6cf;border-radius:4px;
+  clip-path:polygon(0 3%,3% 0,9% 2%,15% 0,24% 2%,33% 0,41% 3%,50% 1%,58% 3%,67% 0,75% 2%,84% 0,92% 3%,100% 1%,99% 12%,100% 25%,98% 38%,100% 52%,99% 66%,100% 80%,98% 92%,100% 100%,91% 98%,82% 100%,73% 97%,64% 100%,55% 98%,46% 100%,37% 97%,28% 100%,19% 98%,10% 100%,0 98%,2% 86%,0 73%,1% 60%,0 47%,2% 34%,0 21%)}
+/* Stufe 2: Papier mit Ornament */
+.agentcard.t2{background:#f5eedb;border:3px double #b49a5a;box-shadow:inset 0 0 0 6px #f5eedb,inset 0 0 0 8px rgba(180,154,90,.6),0 10px 30px rgba(0,0,0,.45)}
+.agentcard.t2 .shimmer{display:block;background:radial-gradient(circle at 0 0,rgba(180,154,90,.35) 0 22px,transparent 23px),radial-gradient(circle at 100% 0,rgba(180,154,90,.35) 0 22px,transparent 23px),radial-gradient(circle at 0 100%,rgba(180,154,90,.35) 0 22px,transparent 23px),radial-gradient(circle at 100% 100%,rgba(180,154,90,.35) 0 22px,transparent 23px)}
+/* Stufe 3: Alukarte */
+.agentcard.t3{background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 2px,rgba(0,0,0,.03) 2px 4px),linear-gradient(135deg,#e6e9ed,#b9c0c8 40%,#f1f3f6 60%,#aab2bb);color:#1f252e;border:1px solid #8d959f}
+.agentcard.t3 .ah,.agentcard.t3 .fl{color:#4a525d;border-color:#9aa2ac}
+.agentcard.t3 .ph{background:#c9ced5;box-shadow:inset 0 0 0 2px #9aa2ac}
+.agentcard.t3 .sfield{border-color:#9aa2ac}
+/* Stufe 4: Metallkarte */
+.agentcard.t4{background:radial-gradient(circle at 14px 14px,#9aa3ad 0 4px,transparent 5px),radial-gradient(circle at calc(100% - 14px) 14px,#9aa3ad 0 4px,transparent 5px),radial-gradient(circle at 14px calc(100% - 14px),#9aa3ad 0 4px,transparent 5px),radial-gradient(circle at calc(100% - 14px) calc(100% - 14px),#9aa3ad 0 4px,transparent 5px),linear-gradient(135deg,#5e6875,#2c323b 55%,#4b5460);color:#eef2f6;border:2px solid #1b2027}
+.agentcard.t4 .ah{color:#c9d3de;border-color:#6d7884}
+.agentcard.t4 .fl{color:#a9b4c0}
+.agentcard.t4 .ph{background:#3a424c;box-shadow:inset 0 0 0 2px #6d7884}
+.agentcard.t4 .ph span{filter:brightness(0) invert(.75);opacity:.5}
+.agentcard.t4 .sfield{border-color:#6d7884}
+.agentcard.t4 .sfl{color:#8d98a4}
+.agentcard.t4 .imprint{mix-blend-mode:normal;color:#ff6b5a;border-color:#ff6b5a;outline-color:#ff6b5a}
+/* Stufe 5: Goldkarte */
+.agentcard.t5{background:linear-gradient(135deg,#fbe8a4,#d6a63a 30%,#fff3c4 50%,#c8922c 75%,#f4d47a);color:#3a2604;border:2px solid #a8761c}
+.agentcard.t5 .ah,.agentcard.t5 .fl{color:#6b4a0c;border-color:#b8862a}
+.agentcard.t5 .ph{background:rgba(255,255,255,.35);box-shadow:inset 0 0 0 2px #b8862a}
+.agentcard.t5 .sfield{border-color:#b8862a}
+.agentcard.t5 .shimmer{display:block;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);background-size:250% 100%;animation:gshine 4s ease-in-out infinite}
+@keyframes gshine{0%{background-position:120% 0}60%,100%{background-position:-120% 0}}
+/* Stufe 6: Gläserne Karte mit Diamantschimmer */
+.agentcard.t6{background:linear-gradient(135deg,rgba(220,240,255,.30),rgba(160,200,255,.12) 40%,rgba(255,255,255,.28) 60%,rgba(180,160,255,.18));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 0 40px rgba(160,210,255,.45),0 10px 30px rgba(0,0,0,.45)}
+.agentcard.t6 .ah{color:#e8f6ff;border-color:rgba(255,255,255,.5)}
+.agentcard.t6 .fl{color:#cfe8ff}
+.agentcard.t6 .ph{background:rgba(255,255,255,.15);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.agentcard.t6 .ph span{filter:brightness(0) invert(1);opacity:.45}
+.agentcard.t6 .sfield{border-color:rgba(255,255,255,.5)}
+.agentcard.t6 .sfl{color:#cfe8ff}
+.agentcard.t6 .imprint{mix-blend-mode:normal;color:#ff8f80;border-color:#ff8f80;outline-color:#ff8f80}
+.agentcard.t6 .shimmer{display:block;background:conic-gradient(from 0deg at 30% 40%,rgba(255,255,255,0),rgba(255,180,255,.35),rgba(150,230,255,.35),rgba(255,255,180,.35),rgba(255,255,255,0)),radial-gradient(circle at 20% 30%,#fff 0 1.5px,transparent 2.5px),radial-gradient(circle at 70% 20%,#fff 0 1.2px,transparent 2px),radial-gradient(circle at 85% 75%,#fff 0 1.5px,transparent 2.5px),radial-gradient(circle at 40% 80%,#fff 0 1px,transparent 2px);mix-blend-mode:screen;animation:diamond 5s linear infinite}
+@keyframes diamond{0%{filter:hue-rotate(0deg);opacity:.75}50%{opacity:1}100%{filter:hue-rotate(360deg);opacity:.75}}
+.agentcard.promo{animation:promo .9s ease-out}
+@keyframes promo{0%{transform:scale(.6) rotate(-4deg);opacity:0}60%{transform:scale(1.06) rotate(1deg);opacity:1}100%{transform:scale(1)}}
+body.reduce .agentcard .shimmer,body.reduce .agentcard.promo{animation:none}
 </style>
 </head>
 <body>
@@ -892,7 +943,7 @@ function sanitize(s) {
   f.egg = !!s.egg; f.certTitle = typeof s.certTitle === 'string' ? s.certTitle : '';
   f.srvDay = typeof s.srvDay === 'string' ? s.srvDay : '';
   f.rolls = Math.max(0, s.rolls | 0); f.lastRoll = typeof s.lastRoll === 'string' ? s.lastRoll : '';
-  f.wipes = Math.max(0, s.wipes | 0);
+  f.wipes = Math.max(0, s.wipes | 0); f.promo = typeof s.promo === 'number' ? s.promo : '';
   f.eggs = (s.eggs && typeof s.eggs === 'object') ? s.eggs : {}; if (s.egg && !f.eggs.kristall) f.eggs.kristall = '2026-12-01';
   f.dust = (s.dust && typeof s.dust === 'object') ? s.dust : {};
   for (var q = 1; q <= 14; q++) if (s.missions[q] && typeof s.missions[q].solvedDay === 'string') f.missions[q].solvedDay = s.missions[q].solvedDay;
@@ -2317,34 +2368,64 @@ function splitName(n) {
   return null;
 }
 var IH = 56;
+var COPIES = 9;
 function stampWheel(items, idx, onChange) {
+  var L = items.length, MID = Math.floor(COPIES / 2);
   var list = h('div', { class: 'wlist' });
-  items.forEach(function (t) { list.appendChild(h('div', { class: 'witem', text: t.toUpperCase() })); });
+  for (var c = 0; c < COPIES; c++) items.forEach(function (t) { list.appendChild(h('div', { class: 'witem', text: t.toUpperCase() })); });
   var wrap = h('div', { class: 'swheel' }, list, h('div', { class: 'wband' }), h('div', { class: 'rim l' }), h('div', { class: 'rim r' }));
-  var cur = idx;
-  function mark() { Array.prototype.forEach.call(list.children, function (c, i) { c.classList.toggle('on', i === cur); }); }
+  var pos = MID * L + idx, cur = idx, tm = null;
+  function mark() { var on = list.querySelector('.witem.on'); if (on) on.classList.remove('on'); var el = list.children[pos]; if (el) el.classList.add('on'); }
+  function recenter() {
+    if (pos < L * 2 || pos >= L * (COPIES - 2)) { pos = MID * L + cur; list.scrollTop = pos * IH; mark(); }
+  }
   list.addEventListener('scroll', function () {
-    var i = Math.max(0, Math.min(items.length - 1, Math.round(list.scrollTop / IH)));
-    if (i !== cur) { cur = i; mark(); onChange(i); }
+    var i = Math.max(0, Math.min(L * COPIES - 1, Math.round(list.scrollTop / IH)));
+    if (i !== pos) { pos = i; mark(); var n = i % L; if (n !== cur) { cur = n; onChange(n); } }
+    clearTimeout(tm); tm = setTimeout(recenter, 180);
   });
-  list.addEventListener('click', function (e) { var it = e.target.closest('.witem'); if (it) wrap.setIdx(Array.prototype.indexOf.call(list.children, it), true); });
-  wrap.setIdx = function (i, smooth) { cur = i; mark(); onChange(i); try { list.scrollTo({ top: i * IH, behavior: smooth && STATE.settings.motion ? 'smooth' : 'auto' }); } catch (e) { list.scrollTop = i * IH; } };
-  wrap.init = function () { list.scrollTop = cur * IH; mark(); };
+  list.addEventListener('click', function (e) { var it = e.target.closest('.witem'); if (!it) return; var i = Array.prototype.indexOf.call(list.children, it); wrap.go(i, true); });
+  wrap.go = function (i, smooth) { pos = i; cur = i % L; mark(); onChange(cur); try { list.scrollTo({ top: i * IH, behavior: smooth && STATE.settings.motion ? 'smooth' : 'auto' }); } catch (e) { list.scrollTop = i * IH; } };
+  wrap.spin = function (target) { var base = pos - (pos % L); var steps = L + ((target - cur + L) % L); wrap.go(Math.min(L * (COPIES - 1) + target, pos + steps), true); };
+  wrap.init = function () { list.scrollTop = pos * IH; mark(); };
   return wrap;
 }
+var RANKS = [
+  { min: 0, n: 'Schneeflocke', card: 'ein Papierzettel' },
+  { min: 2, n: 'Eiskristall', card: 'ein Ausweis mit Ornament' },
+  { min: 5, n: 'Nordlicht', card: 'eine Alukarte' },
+  { min: 8, n: 'Polarstern', card: 'eine Metallkarte' },
+  { min: 11, n: 'Goldstern', card: 'eine Goldkarte' },
+  { min: 14, n: 'Legende des Nordpols', card: 'eine gläserne Diamantkarte' }
+];
+function rankIdx(c) { var r = 0; RANKS.forEach(function (x, i) { if (c >= x.min) r = i; }); return r; }
 function agentCard(name, opts) {
   opts = opts || {};
-  return h('div', { class: 'agentcard' + (opts.inked ? ' inked still' : '') },
+  var r = opts.rank !== undefined ? opts.rank : rankIdx(solvedCount());
+  var nx = RANKS[r + 1];
+  return h('div', { class: 'agentcard t' + (r + 1) + (opts.inked ? ' inked still' : '') + (opts.promo ? ' promo' : '') },
+    h('div', { class: 'shimmer' }),
     h('div', { class: 'ah', text: 'AGENTENAUSWEIS · GEHEIME ERMITTLUNGSZENTRALE AM NORDPOL' }),
     h('div', { class: 'ab' },
-      h('div', { class: 'ph', text: '🕵️' }),
+      h('div', { class: 'ph' }, h('span', { text: '🕵️' })),
       h('div', {},
         h('div', { class: 'fl', text: 'Deckname' }), h('div', { class: 'fv', text: name }),
-        h('div', { class: 'fl', text: 'Einheit' }), h('div', { class: 'fv', text: 'Spezialteam Nordpol' }),
-        h('div', { class: 'fl', text: 'Gültig' }), h('div', { class: 'fv', text: 'Dezember 2026' })),
+        h('div', { class: 'fl', text: 'Rang · Stufe ' + (r + 1) + ' von ' + RANKS.length }), h('div', { class: 'fv', text: RANKS[r].n }),
+        h('div', { class: 'fl', text: 'Einheit' }), h('div', { class: 'fv', text: 'Spezialteam Nordpol' })),
       h('div', { class: 'sfield' }, h('div', { class: 'sfl', text: 'Stempel der Einsatzleitung' }),
         h('div', { class: 'imprint' }, h('div', { class: 'ig', text: '❄ GEPRÜFT ❄' }), h('div', { class: 'in', text: name.toUpperCase() }), h('div', { class: 'ig', text: 'NORDPOL' })),
-        opts.anim ? h('div', { class: 'sdrop' }, h('div', { class: 'knob' }), h('div', { class: 'neck' }), h('div', { class: 'blk' }), h('div', { class: 'rub' })) : null)));
+        opts.anim ? h('div', { class: 'sdrop' }, h('div', { class: 'knob' }), h('div', { class: 'neck' }), h('div', { class: 'blk' }), h('div', { class: 'rub' })) : null)),
+    opts.next && nx ? h('div', { class: 'nextr', text: 'Nächste Stufe «' + nx.n + '» nach ' + (nx.min - solvedCount()) + ' weiteren ' + (nx.min - solvedCount() === 1 ? 'Mission' : 'Missionen') }) : null);
+}
+function promoShow(r, done) {
+  var card = agentCard(STATE.agent, { rank: r, inked: true, promo: true });
+  var ov = h('div', { id: 'stampshow' },
+    h('div', { class: 'showline', text: '⭐ Beförderung! ⭐' }),
+    h('div', { style: 'font-size:20px;color:#fff;text-align:center;max-width:620px', text: 'Kommandantin Polaris ernennt dich zum Rang «' + RANKS[r].n + '». Dein Agentenausweis ist jetzt ' + RANKS[r].card + '.' }),
+    card,
+    h('button', { type: 'button', class: 'btn primary', style: 'font-size:20px;min-height:56px;padding:10px 28px', text: 'Weiter ▶', onclick: function () { ov.remove(); if (done) done(); } }));
+  document.body.appendChild(ov);
+  snowBurst();
 }
 function stampShow(name, done) {
   var motion = STATE.settings.motion;
@@ -2364,13 +2445,12 @@ function namePicker(initial, onDone, btnText) {
   var wa = stampWheel(NAME_A, sel.a, function (i) { sel.a = i; upd(); });
   var wb = stampWheel(NAME_B, sel.b, function (i) { sel.b = i; upd(); });
   var stamp = h('div', { class: 'stampbase' },
-    h('div', { class: 'stamplab', text: 'Stempel von unten · Räder nach oben oder unten wischen' }),
     h('div', { class: 'stampface' }, h('div', { class: 'wcol' }, h('div', { class: 'wl', text: 'Vorne' }), wa), h('div', { class: 'sdiv' }), h('div', { class: 'wcol' }, h('div', { class: 'wl', text: 'Hinten' }), wb)));
   var wrap = h('div', { class: 'npick' },
     h('div', { class: 'nprev' }, h('span', { class: 'small muted', text: 'Dein Deckname' }), prev),
     stamp,
     h('div', { class: 'row', style: 'justify-content:center;margin-top:12px' },
-      h('button', { type: 'button', class: 'btn', text: '🎲 Räder drehen', onclick: function () { wa.setIdx(Math.floor(Math.random() * NAME_A.length), true); wb.setIdx(Math.floor(Math.random() * NAME_B.length), true); } }),
+      h('button', { type: 'button', class: 'btn', text: '🎲 Räder drehen', onclick: function () { wa.spin(Math.floor(Math.random() * NAME_A.length)); wb.spin(Math.floor(Math.random() * NAME_B.length)); } }),
       h('button', { type: 'button', class: 'btn primary', style: 'font-size:19px;min-height:54px', text: btnText || '✓ Stempeln', onclick: function () { var n = NAME_A[sel.a] + NAME_B[sel.b]; stampShow(n, function () { onDone(n); }); } })));
   upd();
   setTimeout(function () { wa.init(); wb.init(); }, 30);
@@ -2385,7 +2465,7 @@ function openIdCard() {
     box.innerHTML = '';
     var t = today();
     box.appendChild(h('div', { class: 'idhead' }, h('div', { class: 'badge-id', text: '🪪 Agentenausweis' }), h('div', { class: 'small muted', text: 'Geheime Ermittlungszentrale am Nordpol' })));
-    box.appendChild(agentCard(STATE.agent, { inked: true }));
+    box.appendChild(agentCard(STATE.agent, { inked: true, next: true }));
     var found = eggCount();
     box.appendChild(h('div', { class: 'idstats' },
       h('span', { text: '✓ ' + solvedCount() + ' Missionen' }), h('span', { text: '💎 ' + fragCount() + ' Fragmente' }), found ? h('span', { text: '🏺 ' + found + ' Artefakte' }) : null));
@@ -2424,17 +2504,17 @@ function openIdCard() {
    ARTEFAKTE (Easter Eggs)
    ========================================================= */
 var ARTS = [
-  { id: 'kristall', ic: '❄️', n: 'Frostbarts Schneeflocken-Siegel', o: 'Ermittlungszentrale', hint: 'Fünfmal anklopfen', how: 'Fünfmal schnell auf die Schneeflocke oben links in der Zentrale tippen.',
+  { id: 'kristall', ic: '❄️', n: 'Frostbarts Schneeflocken-Siegel', o: 'Ermittlungszentrale', hint: 'Das Siegel schläft dort, wo alles beginnt', how: 'Fünfmal schnell auf die Schneeflocke oben links in der Zentrale tippen.',
     t: 'Mit diesem Siegel hat Professor Frostbart alle geheimen Zettel unterschrieben. So wusstet ihr immer, dass die Spur von ihm stammt. Jetzt gehört das Siegel dir.' },
-  { id: 'julbock', ic: '🎲', n: 'Würfel der Kommandantin', o: 'Einsatzleitung', hint: 'Wer zweimal würfelt', how: 'Den Decknamen zweimal neu würfeln (Deckname oben antippen, nur alle 48 Stunden möglich).',
+  { id: 'julbock', ic: '🎲', n: 'Würfel der Kommandantin', o: 'Einsatzleitung', hint: 'Kein Name hält für immer', how: 'Den Decknamen zweimal neu würfeln (Deckname oben antippen, nur alle 48 Stunden möglich).',
     t: 'Kommandantin Polaris verteilt die Decknamen am Nordpol mit diesem uralten Würfel aus Gletschereis. Wer ihn zweimal rollen lässt, darf ihn behalten.' },
   { id: 'spinne', ic: '⏳', n: 'Frostbarts Schneesanduhr', o: 'Frostbarts Labor', hint: 'Nur für Geduldige', how: 'Die Artefakte-Vitrine öffnen und zwei Minuten lang nichts antippen.',
     t: 'Statt Sand rieselt in dieser Uhr feiner Pulverschnee. Professor Frostbart misst damit, wie lange die Weihnachtsmaschine ohne Energie durchhält. Sie zeigt sich nur denen, die selbst geduldig warten können.' },
-  { id: 'besen', ic: '🪶', n: 'Ylvas Staubwedel', o: 'Werkstatt', hint: 'Wer fleissig putzt, findet', how: 'Im Energiekoffer insgesamt 25-mal Staub von den Fragmenten wischen. Staub entsteht alle zwei Tage.',
+  { id: 'besen', ic: '🪶', n: 'Ylvas Staubwedel', o: 'Werkstatt', hint: 'Was glänzt, war einmal grau', how: 'Im Energiekoffer insgesamt 25-mal Staub von den Fragmenten wischen. Staub entsteht alle zwei Tage.',
     t: 'Ylva aus der Werkstatt hat diesen Wedel aus Federn der Schneeeule gebunden. Sie schenkt ihn allen, die ihre Energiefragmente so sorgfältig pflegen wie sie selbst.' },
-  { id: 'gurke', ic: '🧤', n: 'Noras verlorener Handschuh', o: 'Missionsakten', hint: 'Seit der Sturmnacht verschwunden', how: 'In der Missionsübersicht unten rechts den fast unsichtbaren Handschuh antippen.',
+  { id: 'gurke', ic: '🧤', n: 'Noras verlorener Handschuh', o: 'Missionsakten', hint: 'Dort, wo niemand hinschaut', how: 'In der Missionsübersicht unten rechts den fast unsichtbaren Handschuh antippen.',
     t: 'Seit der Sturmnacht sucht Elfe Nora ihren roten Handschuh. Er lag die ganze Zeit gut versteckt zwischen den Missionsakten. Nora sagt, du darfst ihn behalten. Sie hat ja noch einen.' },
-  { id: 'parol', ic: '🌟', n: 'Der erste Sternenfunke', o: 'Maschinenraum', hint: 'Leuchtet erst ganz am Schluss', how: 'Alle 14 Missionen lösen, also auch das Finale.',
+  { id: 'parol', ic: '🌟', n: 'Der erste Sternenfunke', o: 'Maschinenraum', hint: 'Erst wenn alles getan ist', how: 'Alle 14 Missionen lösen, also auch das Finale.',
     t: 'Als die Weihnachtsmaschine wieder startete, sprang ein einziger Funke heraus. Professor Frostbart hat ihn in ein Glas gesperrt. Er leuchtet für alle, die Operation Nordpol vollständig gelöst haben.' }
 ];
 function artById(id) { return ARTS.filter(function (a) { return a.id === id; })[0]; }
@@ -3034,13 +3114,17 @@ function viewMission(root, id) {
     },
     solve: function () {
       if (ms.solved) return;
+      var oldRank = rankIdx(solvedCount());
       ms.solved = true; ms.solvedAt = new Date().toISOString(); ms.solvedDay = today();
+      var newRank = rankIdx(solvedCount());
+      if (newRank > oldRank) STATE.promo = newRank;
       if (id <= 13 && STATE.fragments.indexOf(id) < 0) STATE.fragments.push(id);
       if (id <= 13) STATE.dust[id] = { b: today(), o: 0 };
       saveState();
       STEP[id] = 3; FRESH = id;
-      if (m.final) finaleShow(function () { render(); if (solvedCount() === 14) setTimeout(function () { findEgg('parol'); }, 900); });
-      else { snowBurst(); render(); }
+      function promo(next) { if (STATE.promo !== undefined && STATE.promo !== null && STATE.promo !== '') { var r = STATE.promo; STATE.promo = ''; saveState(); setTimeout(function () { promoShow(r, next); }, 1400); } else if (next) next(); }
+      if (m.final) finaleShow(function () { render(); promo(function () { if (solvedCount() === 14) setTimeout(function () { findEgg('parol'); }, 400); }); });
+      else { snowBurst(); render(); promo(); }
     }
   };
   function paintPuzzle() {
