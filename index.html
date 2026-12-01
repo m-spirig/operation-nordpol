@@ -796,6 +796,34 @@ body.reduce .kslot.shine::after{animation:none;opacity:0}
 .agentcard.promo{animation:promo .9s ease-out}
 @keyframes promo{0%{transform:scale(.6) rotate(-4deg);opacity:0}60%{transform:scale(1.06) rotate(1deg);opacity:1}100%{transform:scale(1)}}
 body.reduce .agentcard .shimmer,body.reduce .agentcard.promo{animation:none}
+.clue{display:grid;grid-template-columns:22px auto minmax(0,1fr);gap:10px;align-items:center;flex-wrap:nowrap}
+.clue>span:last-child{line-height:1.3}
+.m2 .clue{grid-template-columns:20px auto minmax(0,1fr);gap:8px}
+.m2 .clue>span:last-child{font-size:15px}
+.m2 .notes{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}.m2 .notes button{width:auto;height:auto;aspect-ratio:1/1;font-size:17px;padding:0}
+.m2 .lockwrap{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}.m2 .lock{padding:10px}.m2 .clue>span:last-child{font-size:15px}
+
+/* Mission 7 gross, Mission 10 schwieriger */
+.m7 .pipes.big{max-width:none;width:min(100%, calc((100vh - 250px) * 1.42));margin:0 auto;gap:2px;padding:6px}
+.m7 .pipes .pio{display:flex;align-items:center;justify-content:center;font-size:18px}
+.m7 .pipes button.fixed{background:#16264a;border-color:#3a5384}
+.m10 .opts{grid-template-columns:repeat(3,58px);gap:5px}
+.m10 .opts button b{font-size:11px}
+.m10 .matrix{max-width:156px;width:156px}
+.m10 .puzzle{grid-template-columns:1fr;gap:8px}
+.m10 .mblock{grid-template-columns:auto auto auto;justify-content:start;gap:4px 14px;padding:6px 12px}
+.m10 .mblock h4{grid-column:1/-1;font-size:15px}
+.m10 .matrix{max-width:150px;width:150px;padding:4px;gap:3px}
+.m10 .opts{grid-template-columns:repeat(6,58px);gap:6px}
+@media (max-width:1140px){.m10 .opts{grid-template-columns:repeat(3,56px)}.m10 .matrix{width:132px;max-width:132px}}
+.m10 .matrix,.m10 .matrix[style]{width:auto;max-width:none;grid-template-columns:repeat(3,46px);gap:3px;padding:4px}
+.m10 .matrix div{width:46px;height:46px;aspect-ratio:auto}
+.m10 .matrix div svg{width:40px;height:40px}
+.m10 .matrix div.q{font-size:26px}
+.m10 .opts button{width:56px;height:56px;aspect-ratio:auto}
+.m10 .opts button svg{width:46px;height:46px}
+.m10 .mblock{align-items:center}
+@media (max-width:1140px){.m10 .opts{grid-template-columns:repeat(3,52px)}.m10 .opts button{width:52px;height:52px}.m10 .opts button svg{width:42px;height:42px}.m10 .matrix{grid-template-columns:repeat(3,44px)}.m10 .matrix div{width:44px;height:44px}}
 </style>
 </head>
 <body>
@@ -1438,42 +1466,45 @@ var MISSIONS = {};
   };
 })();
 
-/* ---------------- Mission 7 ---------------- */
+/* ---------------- Mission 7 (grösseres Feld, drei Zahnräder, keine Lecks) ---------------- */
 (function () {
-  var R = 5, C = 6, N = 1, E = 2, S = 4, Wd = 8;
-  var PATH = [[2, 0], [2, 1], [1, 1], [0, 1], [0, 2], [0, 3], [1, 3], [2, 3], [3, 3], [4, 3], [4, 4], [4, 5], [3, 5], [2, 5]];
-  var GEARS = ['0,2', '4,4'];
-  var BLOCK = ['4,0', '1,4'];
-  var IN = [2, 0], OUT = [2, 5];
+  var R = 7, C = 9, N = 1, E = 2, S = 4, Wd = 8;
+  var PATH = [[3, 0], [3, 1], [2, 1], [1, 1], [0, 1], [0, 2], [0, 3], [1, 3], [2, 3], [3, 3], [4, 3], [5, 3], [6, 3], [6, 4], [6, 5], [5, 5], [4, 5], [3, 5], [2, 5], [2, 6], [1, 6], [0, 6], [0, 7], [0, 8], [1, 8]];
+  var GEARS = ['0,2', '6,4', '0,7'];
+  var BLOCK = ['4,1', '5,1', '1,4', '3,7', '5,6', '2,8', '6,0', '4,8'];
+  var FIXED = ['1,3', '4,5', '2,2', '5,4', '1,7', '4,6'];
+  var IN = [3, 0], OUT = [1, 8];
   function rot(m, k) { for (var i = 0; i < k; i++) m = ((m << 1) | (m >> 3)) & 15; return m; }
   function dirTo(a, b) { if (b[0] < a[0]) return N; if (b[0] > a[0]) return S; if (b[1] > a[1]) return E; return Wd; }
-  var BASE = {}, START = {};
+  var BASE = {}, START = {}, ONPATH = {};
   (function () {
     var rnd = seeded(20261209);
     PATH.forEach(function (p, i) {
       var m = 0;
       if (i === 0) m |= Wd; else m |= dirTo(p, PATH[i - 1]);
       if (i === PATH.length - 1) m |= E; else m |= dirTo(p, PATH[i + 1]);
-      BASE[p[0] + ',' + p[1]] = m;
+      BASE[p[0] + ',' + p[1]] = m; ONPATH[p[0] + ',' + p[1]] = true;
     });
-    var types = [5, 3, 3, 7, 10, 6, 13, 12];
+    var types = [5, 3, 3, 7, 10, 6, 13, 12, 11, 7];
     for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) {
       var k = r + ',' + c;
       if (BLOCK.indexOf(k) >= 0) continue;
       if (BASE[k] === undefined) BASE[k] = types[Math.floor(rnd() * types.length)];
       var m0 = BASE[k], st;
+      if (FIXED.indexOf(k) >= 0) { START[k] = ONPATH[k] ? 0 : Math.floor(rnd() * 4); continue; }
       do { st = Math.floor(rnd() * 4); } while (rot(m0, st) === m0);
       START[k] = st;
     }
   })();
+  function cur(d, k) { return rot(BASE[k], ((FIXED.indexOf(k) >= 0 ? 0 : (d.r[k] || 0)) + START[k]) % 4); }
+  var DIRS = [[N, -1, 0, S], [E, 0, 1, Wd], [S, 1, 0, N], [Wd, 0, -1, E]];
   function powered(d) {
-    var on = {};
-    var k0 = IN[0] + ',' + IN[1];
+    var on = {}, k0 = IN[0] + ',' + IN[1];
     if (!(cur(d, k0) & Wd)) return on;
     var q = [IN]; on[k0] = true;
     while (q.length) {
       var p = q.shift(), m = cur(d, p[0] + ',' + p[1]);
-      [[N, -1, 0, S], [E, 0, 1, Wd], [S, 1, 0, N], [Wd, 0, -1, E]].forEach(function (v) {
+      DIRS.forEach(function (v) {
         if (!(m & v[0])) return;
         var nr = p[0] + v[1], nc = p[1] + v[2], nk = nr + ',' + nc;
         if (nr < 0 || nc < 0 || nr >= R || nc >= C || on[nk] || BLOCK.indexOf(nk) >= 0) return;
@@ -1482,8 +1513,22 @@ var MISSIONS = {};
     }
     return on;
   }
-  function cur(d, k) { return rot(BASE[k], ((d.r[k] || 0) + START[k]) % 4); }
-  function tileSVG(m, on, gear) {
+  function leaks(d, on) {
+    var out = {};
+    Object.keys(on).forEach(function (k) {
+      var p = k.split(',').map(Number), m = cur(d, k), l = 0;
+      DIRS.forEach(function (v) {
+        if (!(m & v[0])) return;
+        if (k === IN[0] + ',' + IN[1] && v[0] === Wd) return;
+        if (k === OUT[0] + ',' + OUT[1] && v[0] === E) return;
+        var nr = p[0] + v[1], nc = p[1] + v[2], nk = nr + ',' + nc;
+        if (nr < 0 || nc < 0 || nr >= R || nc >= C || BLOCK.indexOf(nk) >= 0 || !(cur(d, nk) & v[3])) l |= v[0];
+      });
+      if (l) out[k] = l;
+    });
+    return out;
+  }
+  function tileSVG(m, on, gear, leak, fixed) {
     var col = on ? '#f3c552' : '#5f7aa8';
     var s = '<svg viewBox="0 0 40 40" aria-hidden="true">';
     if (gear) s += '<circle cx="20" cy="20" r="15" fill="' + (on ? 'rgba(243,197,82,.25)' : 'rgba(201,214,238,.12)') + '" stroke="' + (on ? '#fff3c4' : '#c9d6ee') + '" stroke-width="3" stroke-dasharray="4 3"/>';
@@ -1493,54 +1538,63 @@ var MISSIONS = {};
     if (m & Wd) s += '<rect x="0" y="16" width="22" height="8" fill="' + col + '"/>';
     s += '<circle cx="20" cy="20" r="6" fill="' + col + '"/>';
     if (gear) s += '<circle cx="20" cy="20" r="3" fill="#0d1b3b"/>';
+    if (leak) {
+      if (leak & N) s += '<circle cx="20" cy="3" r="4" fill="#ff5a4f"/>';
+      if (leak & S) s += '<circle cx="20" cy="37" r="4" fill="#ff5a4f"/>';
+      if (leak & E) s += '<circle cx="37" cy="20" r="4" fill="#ff5a4f"/>';
+      if (leak & Wd) s += '<circle cx="3" cy="20" r="4" fill="#ff5a4f"/>';
+    }
+    if (fixed) s += '<circle cx="5" cy="5" r="3" fill="#c9d6ee" stroke="#2a3a5c"/><circle cx="35" cy="35" r="3" fill="#c9d6ee" stroke="#2a3a5c"/>';
     return s + '</svg>';
   }
   MISSIONS[7] = {
-    id: 7, date: '2026-12-09', title: 'Die defekte Weihnachtsmaschine', area: 'Logik & technisches Denken', room: 'Maschinenhalle', variant: 6, est: '7–10 Min.',
-    kind: 'Leitungsrätsel (Teile drehen)',
-    story: 'Professor Frostbarts Notiz führt in die Maschinenhalle. Beim Sturm wurden viele Leitungsteile verdreht – die Energie kommt nicht mehr an. Zwei grosse Zahnräder stehen still.',
-    task: 'Drehe die Leitungsteile so, dass die Energie vom Eingang ⚡ durch <b>beide Zahnräder</b> bis zum Ausgang 🏁 fliesst.',
-    howto: '<b>So geht’s:</b> Tippe ein Leitungsteil an, um es um eine Vierteldrehung zu drehen. Leitungen, die schon Energie bekommen, leuchten golden. Graue Steinfelder sind fest.',
+    id: 7, date: '2026-12-09', title: 'Die defekte Weihnachtsmaschine', area: 'Logik & technisches Denken', room: 'Maschinenhalle', variant: 6, est: '12–15 Min.',
+    kind: 'Leitungsrätsel (Teile drehen, drei Zahnräder, keine Lecks)',
+    story: 'Professor Frostbarts Notiz führt in die Maschinenhalle.',
+    task: 'Drehe die Leitungsteile so, dass die Energie vom Eingang ⚡ durch <b>alle drei Zahnräder</b> bis zum Ausgang 🏁 fliesst. Dabei darf <b>nirgends Energie ins Leere fliessen</b>.',
+    howto: '<b>So geht’s:</b> Tippe ein Leitungsteil an, um es zu drehen. Leitungen mit Energie leuchten golden. Rote Punkte zeigen Lecks: Dort fliesst Energie ins Leere. Teile mit zwei Schrauben sind festgeschraubt und lassen sich nicht drehen. Graue Steinfelder sind fest.',
     hints: [
-      'Beginne beim Eingang ⚡ links und arbeite dich Feld für Feld weiter. Die goldenen Leitungen zeigen dir, wie weit die Energie schon kommt.',
-      'Die Energie muss durch <b>beide</b> Zahnräder fliessen. Vom Eingang führt der Weg zuerst ein Feld nach rechts und dann <b>nach oben</b> zum oberen Zahnrad.',
-      'Der ganze Weg: vom Eingang ein Feld nach rechts, zwei Felder hinauf, oben nach rechts durch das Zahnrad, dann in der <b>4. Spalte ganz hinunter</b>, unten nach rechts durch das zweite Zahnrad und zum Schluss hinauf zum Ausgang.'
+      'Beginne beim Eingang ⚡ links und arbeite dich Feld für Feld weiter. Die festgeschraubten Teile zeigen dir, wo der richtige Weg sicher durchführt.',
+      'Das erste Zahnrad liegt oben links, das zweite ganz unten, das dritte oben rechts. Die Energie muss sie in dieser Reihenfolge erreichen. Leitungsteile mit drei Öffnungen brauchst du auf dem Weg nicht.',
+      'Der Weg: vom Eingang ein Feld nach rechts, hinauf bis in die oberste Reihe, nach rechts durch Zahnrad 1, in der 4. Spalte ganz hinunter, unten nach rechts durch Zahnrad 2, in der 6. Spalte hinauf bis zur 3. Reihe, einen Schritt nach rechts, hinauf in die oberste Reihe, nach rechts durch Zahnrad 3 und zum Schluss ein Feld hinunter zum Ausgang.'
     ],
-    solution: 'Weg: Eingang → rechts → 2× hoch → rechts durch Zahnrad 1 → rechts → 4. Spalte ganz hinunter → rechts durch Zahnrad 2 → rechts → 2× hoch → Ausgang',
-    explain: 'Am besten plant man vom Eingang aus und behält beide Zahnräder im Blick: Das obere Zahnrad liegt in der obersten Reihe, das untere in der untersten Reihe. Darum führt der Energiefluss vom Eingang zuerst hinauf, oben nach rechts, in der 4. Spalte hinunter, unten nach rechts und schliesslich hinauf zum Ausgang. Jedes Teil auf diesem Weg muss so gedreht werden, dass seine Öffnungen zu den Nachbarn passen.',
-    after: 'Ein Summen geht durch die Halle – die Zahnräder drehen sich wieder! Im Verteilerkasten klemmt Fragment Nr. 7. Doch am Boden entdecken wir frische Fussspuren, die zur Werkstatt führen. War nach dem Sturm noch jemand hier?',
+    solution: 'Weg: Eingang → rechts → hinauf in die oberste Reihe → rechts durch Zahnrad 1 → 4. Spalte ganz hinunter → rechts durch Zahnrad 2 → 6. Spalte hinauf bis Reihe 3 → rechts → hinauf in die oberste Reihe → rechts durch Zahnrad 3 → rechts → hinunter → Ausgang. Kein Leck.',
+    explain: 'Die drei Zahnräder liegen oben links, ganz unten und oben rechts. Darum führt der Weg vom Eingang hinauf, oben nach rechts, in der 4. Spalte ganz hinunter, unten nach rechts, in der 6. Spalte wieder hinauf und oben rechts zum Ausgang. Die festgeschraubten Teile liegen schon richtig und zeigen den Weg. Teile mit drei Öffnungen würden immer ein Leck erzeugen, deshalb gehören sie nicht auf den Weg.',
+    after: '',
     init: function () { return { r: {} }; },
     render: function (el, d, api) {
-      var on = powered(d);
-      var grid = h('div', { class: 'pipes', style: 'grid-template-columns:28px repeat(' + C + ',1fr) 28px' });
+      var on = powered(d), lk = leaks(d, on);
+      var grid = h('div', { class: 'pipes big', style: 'grid-template-columns:24px repeat(' + C + ',1fr) 24px' });
       for (var r = 0; r < R; r++) {
-        grid.appendChild(h('div', { style: 'display:flex;align-items:center;justify-content:center;font-size:20px', text: r === IN[0] ? '⚡' : '' }));
+        grid.appendChild(h('div', { class: 'pio', text: r === IN[0] ? '⚡' : '' }));
         for (var c = 0; c < C; c++) {
           (function (k) {
             if (BLOCK.indexOf(k) >= 0) { grid.appendChild(h('button', { type: 'button', class: 'block', 'aria-label': 'Steinfeld', disabled: true, html: '<svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="4" fill="#3a4256"/><path d="M12 12l16 16M28 12L12 28" stroke="#596178" stroke-width="3"/></svg>' })); return; }
-            var gear = GEARS.indexOf(k) >= 0;
-            var b = h('button', { type: 'button', 'aria-label': (gear ? 'Zahnrad-Leitung ' : 'Leitung ') + k + (on[k] ? ', mit Energie' : ''), html: tileSVG(cur(d, k), !!on[k], gear) });
-            b.addEventListener('click', function () { d.r[k] = ((d.r[k] || 0) + 1) % 4; api.save(); api.rerender(); });
+            var gear = GEARS.indexOf(k) >= 0, fixed = FIXED.indexOf(k) >= 0;
+            var b = h('button', { type: 'button', class: fixed ? 'fixed' : '', 'aria-label': (gear ? 'Zahnrad-Leitung ' : 'Leitung ') + k + (fixed ? ', festgeschraubt' : '') + (on[k] ? ', mit Energie' : '') + (lk[k] ? ', Leck' : ''), html: tileSVG(cur(d, k), !!on[k], gear, lk[k] || 0, fixed) });
+            if (!fixed) b.addEventListener('click', function () { d.r[k] = ((d.r[k] || 0) + 1) % 4; api.save(); api.rerender(); });
             grid.appendChild(b);
           })(r + ',' + c);
         }
-        grid.appendChild(h('div', { style: 'display:flex;align-items:center;justify-content:center;font-size:20px', text: r === OUT[0] ? '🏁' : '' }));
+        grid.appendChild(h('div', { class: 'pio', text: r === OUT[0] ? '🏁' : '' }));
       }
-      var gearsOn = GEARS.filter(function (g) { return on[g]; }).length;
-      el.appendChild(h('div', { class: 'row', style: 'justify-content:center;gap:18px;margin-bottom:8px' },
-        h('span', { class: 'chip', text: '⚙ Zahnräder mit Energie: ' + gearsOn + ' von 2' })));
+      var gearsOn = GEARS.filter(function (g) { return on[g]; }).length, nl = Object.keys(lk).length;
+      el.appendChild(h('div', { class: 'row', style: 'justify-content:center;gap:10px;margin-bottom:6px' },
+        h('span', { class: 'chip', text: '⚙ Zahnräder: ' + gearsOn + ' von 3' }),
+        h('span', { class: 'chip', style: nl ? 'border-color:#ff5a4f;color:#ffb4ad' : '', text: '💧 Lecks: ' + nl })));
       el.appendChild(grid);
     },
     check: function (d) {
-      var on = powered(d);
+      var on = powered(d), lk = leaks(d, on);
       var outK = OUT[0] + ',' + OUT[1];
       var outOk = on[outK] && (cur(d, outK) & E);
-      var gearsOk = GEARS.every(function (g) { return on[g]; });
-      if (outOk && gearsOk) return { status: 'ok' };
+      var gearsOn = GEARS.filter(function (g) { return on[g]; }).length;
       if (!outOk) return { status: 'wrong', msg: 'Die Energie kommt noch nicht beim Ausgang 🏁 an. Verfolge die goldenen Leitungen: Wo hört der Energiefluss auf?' };
-      return { status: 'wrong', msg: 'Der Ausgang bekommt Energie, aber nicht beide Zahnräder drehen sich. Die Energie muss durch beide Zahnräder fliessen.' };
+      if (gearsOn < 3) return { status: 'wrong', msg: 'Der Ausgang bekommt Energie, aber erst ' + gearsOn + ' von 3 Zahnrädern drehen sich. Die Energie muss durch alle drei fliessen.' };
+      if (Object.keys(lk).length) return { status: 'wrong', msg: 'Fast! Aber an ' + Object.keys(lk).length + (Object.keys(lk).length === 1 ? ' Stelle' : ' Stellen') + ' fliesst Energie ins Leere (rote Punkte). Drehe diese Teile so, dass keine Leitung ins Leere zeigt.' };
+      return { status: 'ok' };
     },
-    _solve: function () { var r = {}; Object.keys(START).forEach(function (k) { r[k] = (4 - START[k]) % 4; }); return { r: r }; }
+    _solve: function () { var r = {}; Object.keys(START).forEach(function (k) { if (ONPATH[k]) r[k] = (4 - START[k]) % 4; else r[k] = 0; }); return { r: r }; }
   };
 })();
 
@@ -1693,38 +1747,48 @@ var MISSIONS = {};
     }
   }
   var POS = { 1: [[30, 30]], 2: [[17, 30], [43, 30]], 3: [[30, 16], [16, 42], [44, 42]], 4: [[17, 17], [43, 17], [17, 43], [43, 43]] };
+  var DEFS = '<defs><pattern id="np-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.4" height="5" fill="#14223f"/></pattern></defs>';
+  function shapeF(t, cx, cy, s, f) {
+    var st = 'stroke="#14223f" stroke-width="2.4" fill="' + (f === 1 ? '#14223f' : f === 2 ? 'url(#np-hatch)' : '#fff') + '"';
+    return shape(t, cx, cy, s, false).replace('stroke="#14223f" stroke-width="2.4" fill="#fff"', st);
+  }
   function sym(sp) {
-    var s = '<svg viewBox="0 0 60 60" aria-hidden="true">';
-    if (sp.arrow !== undefined) s += '<g transform="rotate(' + sp.arrow + ' 30 30)"><polygon points="30,6 46,26 36,26 36,52 24,52 24,26 14,26" fill="#14223f"/></g>';
-    else { var sz = sp.n === 1 ? 17 : sp.n === 2 ? 11 : 10; POS[sp.n].forEach(function (p) { s += shape(sp.t, p[0], p[1], sz, sp.f); }); }
+    var s = '<svg viewBox="0 0 60 60" aria-hidden="true">' + DEFS;
+    if (sp.dots) {
+      s += '<rect x="6" y="6" width="48" height="48" rx="4" fill="none" stroke="#b9c7dc" stroke-width="1.2"/>';
+      for (var i = 1; i < 3; i++) { s += '<line x1="' + (6 + i * 16) + '" y1="6" x2="' + (6 + i * 16) + '" y2="54" stroke="#d5deea" stroke-width="1"/><line x1="6" y1="' + (6 + i * 16) + '" x2="54" y2="' + (6 + i * 16) + '" stroke="#d5deea" stroke-width="1"/>'; }
+      sp.dots.forEach(function (p) { s += '<circle cx="' + (14 + (p % 3) * 16) + '" cy="' + (14 + Math.floor(p / 3) * 16) + '" r="5.5" fill="#14223f"/>'; });
+    } else if (sp.arrow !== undefined) {
+      s += '<g transform="rotate(' + sp.arrow + ' 30 30)"><polygon points="30,6 46,26 36,26 36,52 24,52 24,26 14,26" fill="' + (sp.o ? '#fff' : '#14223f') + '" stroke="#14223f" stroke-width="' + (sp.o ? 3 : 0) + '" stroke-linejoin="round"/></g>';
+    } else { var sz = sp.n === 1 ? 17 : sp.n === 2 ? 11 : 10; POS[sp.n].forEach(function (p) { s += shapeF(sp.t, p[0], p[1], sz, sp.f); }); }
     return s + '</svg>';
   }
   var M = [
-    { t: 'Form & Anzahl',
-      cells: [[{ t: 'cir', n: 1, f: 1 }, { t: 'tri', n: 1, f: 1 }, { t: 'sq', n: 1, f: 1 }], [{ t: 'cir', n: 2, f: 1 }, { t: 'tri', n: 2, f: 1 }, { t: 'sq', n: 2, f: 1 }], [{ t: 'cir', n: 3, f: 1 }, { t: 'tri', n: 3, f: 1 }, null]],
-      opts: [{ t: 'tri', n: 3, f: 1 }, { t: 'sq', n: 2, f: 1 }, { t: 'sq', n: 3, f: 1 }, { t: 'sq', n: 4, f: 1 }], ok: 2,
-      why: 'In jeder Spalte steht dieselbe Form, in jeder Zeile dieselbe Anzahl. Unten rechts: Spalte «Quadrat», Zeile «3» → drei Quadrate.' },
+    { t: 'Überlagerung',
+      cells: [[{ dots: [0, 1, 4] }, { dots: [1, 2, 4, 7] }, { dots: [0, 2, 7] }], [{ dots: [3, 4, 5] }, { dots: [0, 4, 8] }, { dots: [0, 3, 5, 8] }], [{ dots: [2, 6, 7] }, { dots: [2, 4, 6] }, null]],
+      opts: [{ dots: [2, 4, 6, 7] }, { dots: [4, 7] }, { dots: [2, 6] }, { dots: [4] }, { dots: [4, 7, 8] }, { dots: [3, 7] }], ok: 1, desc: 'zwei Punkte, Mitte und unten Mitte',
+      why: 'Feld 3 zeigt alle Punkte, die in genau einem der beiden ersten Felder vorkommen. Punkte, die in beiden Feldern stehen, verschwinden. In Zeile 3 verschwinden deshalb die Punkte oben rechts und unten links. Übrig bleiben die Mitte und unten Mitte.' },
     { t: 'Drehung',
-      cells: [[{ arrow: 0 }, { arrow: 90 }, { arrow: 180 }], [{ arrow: 90 }, { arrow: 180 }, { arrow: 270 }], [{ arrow: 180 }, { arrow: 270 }, null]],
-      opts: [{ arrow: 90 }, { arrow: 0 }, { arrow: 270 }, { arrow: 180 }], ok: 1,
-      why: 'Von Feld zu Feld dreht sich der Pfeil um eine Vierteldrehung im Uhrzeigersinn (nach rechts und nach unten). Nach «links» kommt wieder «oben».' },
-    { t: 'Füllung & Summe',
-      cells: [[{ t: 'hex', n: 1, f: 0 }, { t: 'dia', n: 1, f: 0 }, { t: 'cir', n: 2, f: 1 }], [{ t: 'dia', n: 2, f: 0 }, { t: 'cir', n: 1, f: 0 }, { t: 'hex', n: 3, f: 1 }], [{ t: 'cir', n: 1, f: 0 }, { t: 'hex', n: 3, f: 0 }, null]],
-      opts: [{ t: 'hex', n: 4, f: 1 }, { t: 'dia', n: 3, f: 1 }, { t: 'dia', n: 4, f: 0 }, { t: 'dia', n: 4, f: 1 }], ok: 3,
-      why: 'Jede Form kommt in jeder Zeile und Spalte genau einmal vor → Raute. Anzahl links + Anzahl Mitte = Anzahl rechts → 1 + 3 = 4. In der rechten Spalte sind alle Formen ausgefüllt → vier ausgefüllte Rauten.' }
+      cells: [[{ arrow: 0 }, { arrow: 45, o: 1 }, { arrow: 90 }], [{ arrow: 0, o: 1 }, { arrow: 90 }, { arrow: 180, o: 1 }], [{ arrow: 0 }, { arrow: 135, o: 1 }, null]],
+      opts: [{ arrow: 270, o: 1 }, { arrow: 180 }, { arrow: 225 }, { arrow: 270 }, { arrow: 315 }, { arrow: 90 }], ok: 3, desc: 'ausgefüllter Pfeil nach links',
+      why: 'Jede Zeile beginnt mit einem Pfeil nach oben. In Zeile 1 dreht er sich jedes Mal um eine Achteldrehung, in Zeile 2 um eine Vierteldrehung und in Zeile 3 um drei Achteldrehungen. 135 und noch einmal 135 Grad ergeben 270 Grad, also nach links. Ausgefüllt und leer wechseln sich ab wie auf einem Schachbrett, darum ist der Pfeil unten rechts ausgefüllt.' },
+    { t: 'Drei Merkmale',
+      cells: [[{ t: 'cir', n: 2, f: 1 }, { t: 'tri', n: 3, f: 0 }, { t: 'sq', n: 1, f: 2 }], [{ t: 'sq', n: 1, f: 0 }, { t: 'cir', n: 2, f: 2 }, { t: 'tri', n: 3, f: 1 }], [{ t: 'tri', n: 3, f: 2 }, { t: 'sq', n: 1, f: 1 }, null]],
+      opts: [{ t: 'cir', n: 2, f: 1 }, { t: 'cir', n: 3, f: 0 }, { t: 'tri', n: 2, f: 0 }, { t: 'cir', n: 2, f: 2 }, { t: 'cir', n: 2, f: 0 }, { t: 'cir', n: 1, f: 0 }], ok: 4, desc: 'zwei leere Kreise',
+      why: 'In jeder Zeile und jeder Spalte kommt jede Form, jede Füllung (ausgefüllt, leer, gestreift) und jede Anzahl (1, 2, 3) genau einmal vor. Unten rechts fehlen noch: Kreis, leer und die Anzahl 2. Also zwei leere Kreise.' }
   ];
   MISSIONS[10] = {
-    id: 10, date: '2026-12-14', title: 'Das gefrorene Archiv', area: 'Genaues Beobachten & visuelle Logik', room: 'Gefrorenes Archiv', variant: 4, est: '7–9 Min.',
-    kind: 'Symbol-Matrizen (Formen, Drehungen, Anzahlen)',
+    id: 10, date: '2026-12-14', title: 'Das gefrorene Archiv', area: 'Genaues Beobachten & visuelle Logik', room: 'Gefrorenes Archiv', variant: 4, est: '12–15 Min.',
+    kind: 'Symbol-Matrizen (Überlagerung, Drehung, drei Merkmale)',
     story: 'Mit dem Eisenschlüssel aus dem Labor öffnen wir das gefrorene Archiv. Die Tür zum innersten Raum ist mit drei Symbolschlössern gesichert. In jedem fehlt ein Feld.',
     task: 'Wähle für jede der drei Matrizen das Symbol aus, das in das leere Feld <b>?</b> gehört.',
     howto: '<b>So geht’s:</b> Schau jede Matrix Zeile für Zeile und Spalte für Spalte an. Was bleibt gleich, was verändert sich? Tippe dann rechts die passende Antwort an.',
     hints: [
-      'Untersuche jede Matrix zuerst Zeile für Zeile, dann Spalte für Spalte. Achte auf Form, Anzahl, Richtung und ob eine Form ausgefüllt oder leer ist.',
-      'Matrix 1: In jeder <b>Spalte</b> ist die Form gleich, in jeder <b>Zeile</b> die Anzahl. Matrix 2: Der Pfeil dreht sich von Feld zu Feld um eine <b>Vierteldrehung im Uhrzeigersinn</b>.',
-      'Matrix 3: Jede Form kommt in jeder Zeile und Spalte <b>genau einmal</b> vor. Anzahl im 1. Feld + Anzahl im 2. Feld = Anzahl im 3. Feld. Und schau, welche Formen in der rechten Spalte ausgefüllt sind!'
+      'Untersuche jede Matrix Zeile für Zeile. Achte bei jedem Feld auf alles: Lage der Punkte, Richtung, Füllung, Form und Anzahl. Oft gelten zwei Regeln gleichzeitig.',
+      'Matrix 1: Lege Feld 1 und Feld 2 einer Zeile in Gedanken übereinander. Was passiert mit den Punkten, die in beiden Feldern stehen? Matrix 2: Jede Zeile beginnt mit einem Pfeil nach oben. Um wie viel dreht er sich in jeder Zeile weiter? Und achte auf ausgefüllt und leer.',
+      'Matrix 1: Punkte, die in beiden Feldern stehen, verschwinden. Matrix 2: Zeile 3 dreht sich jedes Mal um drei Achteldrehungen, ausgefüllt und leer wechseln wie auf einem Schachbrett. Matrix 3: Jede Form, jede Füllung und jede Anzahl kommt in jeder Zeile und Spalte genau einmal vor.'
     ],
-    solution: 'Matrix 1: C (drei Quadrate) · Matrix 2: B (Pfeil nach oben) · Matrix 3: D (vier ausgefüllte Rauten)',
+    solution: M.map(function (m, i) { return 'Matrix ' + (i + 1) + ': ' + 'ABCDEF'[m.ok] + ' (' + m.desc + ')'; }).join(' · '),
     explain: M.map(function (m, i) { return 'Matrix ' + (i + 1) + ': ' + m.why; }).join(' '),
     after: 'Das Eis an der Tür knackt und schmilzt. Im Archiv liegt Fragment Nr. 10 – und Professor Frostbarts Tagebuch: «Der Sturm war zu stark. Ich musste die Fragmente verteilen, damit sie nicht zerbrechen. Die nächsten liegen im Lager hinter der Gletscherspalte.»',
     init: function () { return { sel: [null, null, null] }; },
@@ -1734,7 +1798,7 @@ var MISSIONS = {};
         m.cells.forEach(function (row) { row.forEach(function (c) { mx.appendChild(c ? h('div', { html: sym(c) }) : h('div', { class: 'q', text: '?' })); }); });
         var opts = h('div', { class: 'opts' });
         m.opts.forEach(function (o, oi) {
-          var b = h('button', { type: 'button', class: d.sel[mi] === oi ? 'on' : '', 'aria-label': 'Antwort ' + 'ABCD'[oi], 'aria-pressed': d.sel[mi] === oi ? 'true' : 'false', html: '<b>' + 'ABCD'[oi] + '</b>' + sym(o) });
+          var b = h('button', { type: 'button', class: d.sel[mi] === oi ? 'on' : '', 'aria-label': 'Antwort ' + 'ABCDEF'[oi], 'aria-pressed': d.sel[mi] === oi ? 'true' : 'false', html: '<b>' + 'ABCDEF'[oi] + '</b>' + sym(o) });
           b.addEventListener('click', function () { d.sel[mi] = oi; api.save(); api.rerender(); });
           opts.appendChild(b);
         });
@@ -2153,7 +2217,7 @@ var STORY = {
   7: { ic: '⚙️', pro: [
       'Professor Frostbarts Notiz führt euch in die Maschinenhalle. Hier steht die Weihnachtsmaschine. Sie ist so gross wie ein Haus und mucksmäuschenstill.',
       'Beim Sturm wurden viele Leitungsteile verdreht. Die Energie kommt nicht mehr bei den Zahnrädern an.',
-      'Wenn ihr die Leitungen richtig dreht, laufen wenigstens die beiden grossen Zahnräder wieder. Vielleicht verrät die Maschine dann mehr.'
+      'Wenn ihr die Leitungen richtig dreht, laufen wenigstens die drei grossen Zahnräder wieder. Aber Vorsicht: Wo eine Leitung ins Leere zeigt, geht wertvolle Energie verloren.'
     ], epi: [
       'Ein Summen geht durch die Halle. Die Zahnräder drehen sich wieder! Im Verteilerkasten klemmt Fragment Nr. 7.',
       'Doch am Boden entdeckt ihr frische Fussspuren im Staub. Sie führen zur Werkstatt.',
