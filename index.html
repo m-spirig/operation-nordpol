@@ -534,12 +534,6 @@ body.reduce .door{animation:none}
 .m3 .cluelist li{min-height:36px;padding:5px 10px;margin:3px 0}
 .m3 .puzzle>.card{padding:10px 12px;margin-top:0}
 .m3 .cell{width:42px;height:42px;font-size:22px}
-.m4 .puzzle{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:4px 14px;align-items:start}
-.m4 .puzzle>.card{grid-column:1;grid-row:1/span 3;margin:0}
-.m4 .puzzle>.row,.m4 .puzzle>.map,.m4 .puzzle>.legendmap{grid-column:2}
-.m4 .puzzle>.legendmap{grid-column:1/-1}
-.m4 .map{width:100%;margin:0;max-width:none}
-.m4 .rules{font-size:15px}
 .m6 .puzzle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .m6 .wordrow{margin:0}
 .m6 .slot,.m6 .tile{width:42px;height:46px;font-size:22px}
@@ -824,6 +818,41 @@ body.reduce .agentcard .shimmer,body.reduce .agentcard.promo{animation:none}
 .m10 .opts button svg{width:46px;height:46px}
 .m10 .mblock{align-items:center}
 @media (max-width:1140px){.m10 .opts{grid-template-columns:repeat(3,52px)}.m10 .opts button{width:52px;height:52px}.m10 .opts button svg{width:42px;height:42px}.m10 .matrix{grid-template-columns:repeat(3,44px)}.m10 .matrix div{width:44px;height:44px}}
+
+/* Mission 4: zwei Level */
+.m4 .puzzle{display:flex;flex-direction:column;gap:8px}
+.q4rules{font-size:14px;padding-left:20px;margin:8px 0 0}
+.q4rules li{margin:3px 0}
+.q4top{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.q4lv{display:flex;gap:6px}
+.q4lv span{padding:6px 12px;border-radius:999px;font-size:14px;font-weight:800;background:rgba(10,21,48,.5);border:1px solid var(--line);color:var(--muted)}
+.q4lv span.on{background:var(--gold);color:#241800;border-color:var(--gold)}
+.q4lv span.done{background:var(--pine2);color:#fff}
+.q4bat{display:flex;align-items:center;gap:6px;font-size:18px}
+.q4cells{display:inline-flex;gap:2px;padding:3px;border:2px solid #cfe3f7;border-radius:6px;position:relative;margin-right:4px}
+.q4cells:after{content:"";position:absolute;right:-6px;top:50%;width:4px;height:10px;margin-top:-5px;background:#cfe3f7;border-radius:0 2px 2px 0}
+.q4cells i{width:6px;height:18px;border-radius:2px;background:rgba(255,255,255,.12)}
+.q4top .btn.small{margin-left:auto}
+.q4board{position:relative;margin:0 auto;max-width:100%}
+.q4layer{display:grid;gap:4px}
+.q4bg div{aspect-ratio:1/1;border-radius:9px;background:#dbe8f5;border:2px solid rgba(169,220,255,.25)}
+.q4bg .rock,.q4leg i.rock{background:#7f93ad;border-color:#5d6f88}
+.q4bg .st,.q4leg i.st{background:#fff1c2;border-color:#d89f22}
+.q4bg .aval,.q4leg i.aval{background:#d7263d;border-color:#8c0f1f}
+.q4bg .zone,.q4leg i.zone{background:repeating-linear-gradient(45deg,#ffe1e1 0 7px,#ff7b7b 7px 14px);border-color:#d7263d}
+.q4bg .deep,.q4leg i.deep{background:#ffffff;border-color:#9fcdf2}
+.q4bg .akku,.q4leg i.akku{background:#d8f5cf;border-color:#3d9b45}
+.q4trailwrap{position:absolute;inset:0;pointer-events:none}
+.q4trail{width:100%;height:100%;display:block}
+.q4fg{position:absolute;inset:0}
+.q4fg button,.q4fg button:hover,.q4fg button:focus,.q4fg button:active{aspect-ratio:1/1;background:none!important;border:0!important;box-shadow:none!important;outline:none!important;transform:none!important;padding:0;margin:0;position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;container-type:size;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.q4fg .ic{font-size:30px;font-size:62cqmin;line-height:1;font-weight:800;color:#0b1838}
+.q4fg .ic.soft{font-size:22px;font-size:42cqmin;opacity:.75}
+.q4fg .ic.mini{position:absolute;left:3%;top:1%;font-size:13px;font-size:26cqmin;z-index:2;opacity:.9}
+.q4fg .q4sw{width:100%;height:100%;position:relative;z-index:1;display:flex;align-items:center;justify-content:center}
+.q4fg .q4mobil{width:auto;height:100%;max-width:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.q4leg{margin:2px 0 0;font-size:14px;gap:6px 14px}
+.q4leg i{border:2px solid transparent}
 </style>
 </head>
 <body>
@@ -1267,82 +1296,191 @@ var MISSIONS = {};
   };
 })();
 
-/* ---------------- Mission 4 ---------------- */
+/* ---------------- Mission 4 (zwei Level, Batterie, Tiefschnee, Ersatzakku) ---------------- */
 (function () {
-  var MAP = ['S.1...#', '...#L.#', '.2...#.', '..#....', '##3.#..', '...#...', '.....#Z'];
-  var W = 7, H = 7, MAX = 18;
-  var cellAt = function (i) { return MAP[Math.floor(i / W)][i % W]; };
-  var START = 0, GOAL = 48;
-  var ZONE = {};
-  (function () { for (var i = 0; i < W * H; i++) if (cellAt(i) === 'L') { var x = i % W, y = Math.floor(i / W); [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (v) { var nx = x + v[0], ny = y + v[1]; if (nx >= 0 && ny >= 0 && nx < W && ny < H) ZONE[ny * W + nx] = true; }); } })();
-  function adj(a, b) { var ax = a % W, ay = Math.floor(a / W), bx = b % W, by = Math.floor(b / W); return Math.abs(ax - bx) + Math.abs(ay - by) === 1; }
-  var LABEL = { S: '🏠', Z: '📡', '1': '①', '2': '②', '3': '③', '#': '▲', L: '⚠' };
-  MISSIONS[4] = {
-    id: 4, date: '2026-12-04', title: 'Die geheime Route durch den Nordpol', area: 'Räumliche Orientierung', room: 'Garage der Motorschlitten', variant: 1, est: '8–10 Min.',
-    kind: 'Routenplanung mit mehreren Regeln',
-    story: 'Die Karte auf dem Packpapier zeigt die alte Wetterstation am Eisfjord. Von dort sendet seit gestern ein schwaches Funksignal. Der Motorschlitten steht bereit – doch der Weg ist gefährlich und die Batterie ist fast leer.',
-    task: 'Plane eine Route von der Zentrale 🏠 zur Wetterstation 📡, die alle Regeln einhält.',
-    howto: '<b>So geht’s:</b> Tippe Feld für Feld an, um den Weg zu zeichnen. Tippst du auf ein Feld deines Weges, wird der Weg bis dorthin zurückgenommen.',
-    rules: ['Fahre immer nur <b>waagrecht oder senkrecht</b> zu einem Nachbarfeld – nicht schräg.', 'Kein Feld darf <b>zweimal</b> befahren werden.', 'Fahre die Funkstationen in der Reihenfolge <b>① → ② → ③</b> an, bevor du zur Wetterstation fährst.', 'Felsen ▲ sind unpassierbar.', '<b>Lawinengefahr!</b> Das Warnschild ⚠ und die Felder direkt darüber, darunter, links und rechts davon dürfen nicht befahren werden.', 'Die Batterie reicht für <b>höchstens ' + MAX + ' Schritte</b>.'],
-    hints: [
-      'Überlege zuerst, welche Felder wegen der Lawinengefahr gesperrt sind: Das sind die vier Felder rund um das Warnschild ⚠. Dadurch fallen viele Wege weg.',
-      'Von Station ① kommst du auf kurzem Weg zu Station ②: zuerst nach unten, dann nach links und wieder nach unten. Von Station ② musst du um den Felsen in der Mitte herum zu Station ③.',
-      'Ein möglicher Weg bis Station ③: 🏠 → → ① ↓ ← ↓ ② → → ↓ ↓ ← ③. Von dort geht es zweimal nach unten. Finde den Rest selbst – achte auf die 18 Schritte!'
+  var LV = {
+    1: { map: ['S.##....', '#......#', '.##..1..', '..##....', '.#...2.3', '......L.'], bat: 15, start: 'S', goal: '3' },
+    2: { map: ['3...#B..', '.##*#.#.', '.L......', '.....**.', '....**#.', '*#..#.#.', '.#...L.Z'], bat: 13, start: '3', goal: 'Z' }
+  };
+  var BONUS = 5;
+  var BUSY = false;
+  Object.keys(LV).forEach(function (k) {
+    var L = LV[k]; L.H = L.map.length; L.W = L.map[0].length; L.zone = {};
+    for (var i = 0; i < L.W * L.H; i++) {
+      var ch = L.map[Math.floor(i / L.W)][i % L.W];
+      if (ch === L.start) L.s = i;
+      if (ch === L.goal) L.g = i;
+      if (ch === 'L') {
+        var x = i % L.W, y = Math.floor(i / L.W);
+        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (v) { var nx = x + v[0], ny = y + v[1]; if (nx >= 0 && ny >= 0 && nx < L.W && ny < L.H) L.zone[ny * L.W + nx] = true; });
+      }
+    }
+  });
+  var SOL = { 1: 'RDRRRRDLDDRURRD', 2: 'RRRDDRRUURRDDDDDD' };
+  function walk(L, s) { var p = [L.s], c = L.s; s.split('').forEach(function (m) { c += m === 'R' ? 1 : m === 'L' ? -1 : m === 'D' ? L.W : -L.W; p.push(c); }); return p; }
+  function cellAt(L, i) { return L.map[Math.floor(i / L.W)][i % L.W]; }
+  function adj(L, a, b) { var ax = a % L.W, ay = Math.floor(a / L.W), bx = b % L.W, by = Math.floor(b / L.W); return Math.abs(ax - bx) + Math.abs(ay - by) === 1; }
+  function battery(lv, p) {
+    var L = LV[lv], b = L.bat;
+    for (var k = 1; k < p.length; k++) { var c = cellAt(L, p[k]); b -= (lv === 2 && c === '*') ? 2 : 1; if (b < 0) return b; if (lv === 2 && c === 'B') b += BONUS; }
+    return b;
+  }
+  function fix(d) {
+    if (d && d.v === 2 && (d.stage === 1 || d.stage === 2) && Array.isArray(d.p1) && Array.isArray(d.p2)) return;
+    Object.keys(d).forEach(function (k) { delete d[k]; });
+    d.v = 2; d.stage = 1; d.p1 = [LV[1].s]; d.p2 = [LV[2].s];
+  }
+  var LABEL = { S: '🏠', Z: '📡', '1': '①', '2': '②', '3': '③', '#': '🏔️', L: '⚠️', '*': '❄️', B: '🔋' };
+  var CLS = { S: 'st', Z: 'st', '1': 'st', '2': 'st', '3': 'st', '#': 'rock', L: 'aval', '*': 'deep', B: 'akku' };
+  var ROT = { R: 90, D: 180, L: 270, U: 0 };
+  var MOBIL = 'data:image/png;base64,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';
+  function sled(dir) {
+    return '<img class="q4mobil" alt="" src="' + MOBIL + '" style="transform:rotate(' + dir + 'deg) scale(1.18)">';
+  }
+  var HINTS = {
+    1: [
+      'Die rot gestreiften Felder rund um das Warnschild ⚠️ sind gesperrt. Darum kommst du von ② aus nicht direkt nach rechts zu ③.',
+      'Von der Zentrale 🏠 fährst du einmal nach rechts und einmal hinunter. In dieser Zeile geht es nach rechts bis genau über ①.',
+      'Ab ①: ← ↓ ↓ → bringt dich zu ②. Von ② fährst du oben herum: ↑ → → ↓ zu ③. Zusammen sind das genau 15 Schritte.'
     ],
-    solution: 'Kürzester Weg (18 Schritte): → → ① ↓ ← ↓ ② → → ↓ ↓ ← ③ ↓ ↓ → → ↑ → → ↓ 📡',
-    explain: 'Die Felder rund um ⚠ sind gesperrt. Darum führt der einzige Weg mit höchstens 18 Schritten so: zwei Felder nach rechts zu ①, nach unten, links und unten zu ②, zwei nach rechts, zwei nach unten und nach links zu ③. Dann zweimal nach unten, zweimal nach rechts, einmal hinauf (um den Felsen), zweimal nach rechts und hinunter zur Wetterstation. Wer einen Umweg fährt, braucht mindestens 20 Schritte.',
+    2: [
+      'Zähle genau: Ein normaler Schritt kostet 1 Strich, ein Schritt in den Tiefschnee ❄️ kostet 2 Striche. Der kürzeste Weg braucht 14 Striche, du hast aber nur 13.',
+      'Ohne den Ersatzakku 🔋 schaffst du es nicht. Er bringt 5 Striche. Der Umweg zu ihm darf also höchstens 4 Striche mehr kosten.',
+      'Fahre → → → und dann ↓ durch den Tiefschnee. Weiter geht es ↓ → → und zweimal ↑ zum Ersatzakku 🔋. Von dort fährst du → → und am rechten Rand ganz hinunter zur Wetterstation 📡.'
+    ]
+  };
+  MISSIONS[4] = {
+    id: 4, date: '2026-12-04', title: 'Die geheime Route durch den Nordpol', area: 'Räumliche Orientierung', room: 'Garage der Motorschlitten', variant: 1, est: '12–15 Min.',
+    kind: 'Routenplanung in zwei Level',
+    stageCount: 2,
+    story: 'Die Karte auf dem Packpapier zeigt die alte Wetterstation am Eisfjord. Von dort sendet seit gestern ein schwaches Funksignal. Der Motorschlitten steht bereit. Doch der Weg ist gefährlich und die Batterie ist fast leer.',
+    task: '<b>Level 1:</b> Fahre von der Zentrale 🏠 über ① und ② zur Funkstation ③.<br><b>Level 2:</b> Fahre von ③ weiter zur alten Wetterstation 📡.',
+    howto: '<b>So geht’s:</b> Tippe Feld für Feld an. Tippst du auf die blaue Spur, fährt der Motorschlitten dorthin zurück.' +
+      '<ol class="rules q4rules">' +
+      '<li>Nur <b>waagrecht oder senkrecht</b> fahren. Kein Feld zweimal.</li>' +
+      '<li>Berge 🏔️ und die <b>Lawinengefahr</b> ⚠️ mit den rot gestreiften Feldern sind gesperrt.</li>' +
+      '<li><b>Level 1:</b> ① → ② → ③ der Reihe nach. Die Batterie reicht für ' + LV[1].bat + ' Schritte.</li>' +
+      '<li><b>Level 2:</b> Batterie ' + LV[2].bat + ' Striche. Ein Schritt kostet 1, <b>Tiefschnee ❄️ kostet 2</b>. Der Ersatzakku 🔋 bringt +' + BONUS + '. Ist die Batterie vor 📡 leer, beginnt Level 2 von vorn.</li>' +
+      '</ol>',
+    rules: [],
+    getHints: function (d) { return HINTS[d.stage] || HINTS[2]; },
+    hints: HINTS[1].concat(HINTS[2]),
+    checkLabel: function (d) { return d && d.stage === 2 ? 'Route überprüfen' : 'Level 1 überprüfen'; },
+    solution: 'Level 1 (15 Schritte): → ↓ → → → → ↓ ① ← ↓ ↓ → ② ↑ → → ↓ ③. Level 2 (17 Schritte, Batterie 13 + 5): → → → ↓ (Tiefschnee) ↓ → → ↑ ↑ 🔋 → → ↓ ↓ ↓ ↓ ↓ ↓ 📡. Die Batterie ist beim Ziel genau leer.',
+    explain: 'Level 1: Die gestreiften Felder neben dem Warnschild sind gesperrt, darum erreicht man ③ nur von oben. Der einzige Weg mit höchstens 15 Schritten führt in der zweiten Zeile nach rechts zu ①, dann ← ↓ ↓ → zu ② und oben herum ↑ → → ↓ zu ③. Level 2: Der kürzeste Weg (→ → → ↓ ↓ und dann geradeaus nach rechts und hinunter) hat 13 Schritte, kostet wegen des Tiefschnees aber 14 Striche. Die Batterie ist ein Feld vor dem Ziel leer. Nur mit dem Ersatzakku klappt es: Der Umweg über 🔋 kostet 4 Striche mehr und bringt 5. Mit 13 + 5 = 18 Strichen reicht es genau für 17 Schritte mit einem Tiefschneefeld.',
     after: 'In der Wetterstation finden wir das vierte Fragment. Die Messgeräte zeigen etwas Seltsames: In der Nacht des Ausfalls tobte ein gewaltiger Polarlicht-Sturm. Hat er die Weihnachtsmaschine lahmgelegt?',
-    init: function () { return { path: [START] }; },
+    init: function () { return { v: 2, stage: 1, p1: [LV[1].s], p2: [LV[2].s] }; },
+    _solve: function () { return { v: 2, stage: 2, p1: walk(LV[1], SOL[1]), p2: walk(LV[2], SOL[2]) }; },
     render: function (el, d, api) {
-      var ol = h('ol', { class: 'rules' });
-      this.rules.forEach(function (r) { ol.appendChild(h('li', { html: r })); });
-      el.appendChild(h('div', { class: 'card' }, h('b', { text: '🧭 Fahrregeln' }), ol));
-      var steps = d.path.length - 1;
-      var counter = h('div', { class: 'row', style: 'justify-content:space-between;margin:6px 0' },
-        h('b', { text: 'Schritte: ' + steps + ' / ' + MAX, style: steps > MAX ? 'color:var(--red)' : '' }),
-        h('button', { class: 'btn small', type: 'button', text: 'Weg löschen', onclick: function () { d.path = [START]; api.save(); api.rerender(); } }));
-      var grid = h('div', { class: 'map', style: 'grid-template-columns:repeat(' + W + ',1fr)' });
-      var last = d.path[d.path.length - 1];
-      for (var i = 0; i < W * H; i++) {
+      fix(d);
+      var lv = d.stage, L = LV[lv], key = 'p' + lv, p = d[key];
+      var last = p[p.length - 1];
+      var bat = battery(lv, p);
+      function setPath(np) { d[key] = np; api.save(); api.rerender(); }
+
+      /* Kopfzeile: Level, Batterie, Neustart */
+      var lvl = h('div', { class: 'q4lv' },
+        h('span', { class: lv === 1 ? 'on' : 'done', text: (lv > 1 ? '✓ ' : '') + 'Level 1' }),
+        h('span', { class: lv === 2 ? 'on' : '', text: 'Level 2' }));
+      var segs = h('span', { class: 'q4cells' });
+      var tot = Math.max(L.bat, bat);
+      var col = bat <= 2 ? '#ff5a5a' : bat <= 5 ? '#ffb02e' : '#4fd66b';
+      for (var s = 0; s < tot; s++) segs.appendChild(h('i', { style: s < bat ? 'background:' + col : '' }));
+      var batBox = h('div', { class: 'q4bat' }, h('span', { text: '🔋' }), segs, h('b', { text: String(Math.max(0, bat)) }));
+      var top = h('div', { class: 'q4top' }, lvl, batBox,
+        h('span', { class: 'small muted', text: 'Schritte: ' + (p.length - 1) }),
+        h('button', { class: 'btn small', type: 'button', text: '↺ Neu starten', onclick: function () { setPath([L.s]); } }));
+      el.appendChild(top);
+
+      /* Spielfeld in drei Ebenen: Gelände, Spur, Symbole */
+      var cols = 'grid-template-columns:repeat(' + L.W + ',1fr)';
+      var board = h('div', { class: 'q4board', style: 'width:min(100%, calc((100vh - 285px) * ' + L.W + ' / ' + L.H + '));width:min(100%, calc((100dvh - 285px) * ' + L.W + ' / ' + L.H + '))' });
+      var bg = h('div', { class: 'q4layer q4bg', style: cols });
+      var fg = h('div', { class: 'q4layer q4fg', style: cols });
+      var dir = 'R';
+      if (p.length > 1) { var a = p[p.length - 2]; dir = last - a === 1 ? 'R' : last - a === -1 ? 'L' : last > a ? 'D' : 'U'; }
+      for (var i = 0; i < L.W * L.H; i++) {
         (function (i) {
-          var c = cellAt(i);
-          var inPath = d.path.indexOf(i);
-          var cls = c === '#' ? 'rock' : c === 'L' ? 'warn' : '';
-          if ('123SZ'.indexOf(c) >= 0) cls += ' st';
-          if (inPath >= 0) cls += ' path';
-          if (i === last) cls += ' last';
-          var b = h('button', { type: 'button', class: cls, 'aria-label': 'Feld Zeile ' + (Math.floor(i / W) + 1) + ' Spalte ' + (i % W + 1) }, LABEL[c] || '');
-          if (inPath > 0) b.appendChild(h('span', { class: 'sn', text: String(inPath) }));
+          var c = cellAt(L, i);
+          var cls = CLS[c] || '';
+          if (L.zone[i] && c !== 'L') cls = 'zone';
+          bg.appendChild(h('div', { class: cls }));
+          var idx = p.indexOf(i);
+          var b = h('button', { type: 'button', 'aria-label': 'Feld Zeile ' + (Math.floor(i / L.W) + 1) + ' Spalte ' + (i % L.W + 1) });
+          var lab = cls === 'zone' ? '' : (LABEL[c] || '');
+          if (i === last) {
+            if (lab) b.appendChild(h('span', { class: 'ic mini', text: lab }));
+            var sw = h('span', { class: 'q4sw' }); sw.innerHTML = sled(ROT[dir]); b.appendChild(sw);
+          } else if (lab) b.appendChild(h('span', { class: 'ic' + (c === '*' ? ' soft' : ''), text: lab }));
           b.addEventListener('click', function () {
-            if (inPath >= 0) { d.path = d.path.slice(0, inPath + 1); api.save(); api.rerender(); return; }
-            if (c === '#') { api.info('Felsen sind unpassierbar.'); return; }
-            if (c === 'L') { api.info('Hier steht das Lawinen-Warnschild – nicht befahrbar.'); return; }
-            if (last === GOAL) { api.info('Du bist schon bei der Wetterstation. Prüfe jetzt deine Route!'); return; }
-            if (!adj(last, i)) { api.info('Du kannst nur zu einem direkt angrenzenden Feld fahren (nicht schräg und nicht springen).'); return; }
-            d.path.push(i); api.save(); api.rerender();
+            if (BUSY) return;
+            if (idx >= 0) { setPath(p.slice(0, idx + 1)); return; }
+            if (last === L.g) { api.info(lv === 1 ? 'Du bist bei Funkstation ③. Überprüfe jetzt Level 1!' : 'Du bist bei der Wetterstation. Überprüfe jetzt deine Route!'); return; }
+            if (c === '#') { api.info('Hier steht ein Berg 🏔️. Da kommt der Motorschlitten nicht durch.'); return; }
+            if (c === 'L' || L.zone[i]) { api.info('Lawinengefahr! ⚠️ Das Warnschild und die rot gestreiften Felder daneben sind gesperrt.'); return; }
+            if (!adj(L, last, i)) { api.info('Du kannst nur zu einem direkt angrenzenden Feld fahren (nicht schräg und nicht springen).'); return; }
+            var np = p.concat([i]);
+            var nb = battery(lv, np);
+            if (lv === 1) {
+              if (nb < 0) { api.info('Die Batterie ist leer. Tippe auf deine Spur, um zurückzufahren, oder starte neu.'); return; }
+              setPath(np); return;
+            }
+            if (nb < 0 || (nb === 0 && i !== L.g)) {
+              BUSY = true;
+              if (nb === 0) { d[key] = np; api.rerender(); }
+              setTimeout(function () {
+                BUSY = false; d[key] = [L.s]; api.save();
+                if (typeof toast === 'function') toast('🪫 Batterie leer! Level 2 beginnt von vorn.');
+                api.wrong('🪫 Batterie leer! Der Motorschlitten bleibt im Schnee stecken. Level 2 beginnt nochmals bei Funkstation ③.');
+              }, nb === 0 ? 650 : 0);
+              return;
+            }
+            setPath(np);
           });
-          grid.appendChild(b);
+          fg.appendChild(b);
         })(i);
       }
-      el.appendChild(counter); el.appendChild(grid);
-      el.appendChild(h('div', { class: 'legendmap' },
-        h('span', {}, h('i', { style: 'background:#fff1c2', text: '🏠' }), 'Zentrale (Start)'),
-        h('span', {}, h('i', { style: 'background:#fff1c2', text: '📡' }), 'Wetterstation (Ziel)'),
-        h('span', {}, h('i', { style: 'background:#fff1c2', text: '①' }), 'Funkstation'),
-        h('span', {}, h('i', { style: 'background:#4b5566;color:#fff', text: '▲' }), 'Felsen'),
-        h('span', {}, h('i', { style: 'background:#ffd34d', text: '⚠' }), 'Lawinen-Warnschild')));
+      var svg = '<svg class="q4trail" viewBox="0 0 ' + L.W + ' ' + L.H + '" preserveAspectRatio="none" aria-hidden="true">';
+      if (p.length > 1) {
+        var pts = p.map(function (k) { return ((k % L.W) + 0.5) + ',' + (Math.floor(k / L.W) + 0.5); }).join(' ');
+        svg += '<polyline points="' + pts + '" fill="none" stroke="#1f6fd6" stroke-opacity=".85" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
+        svg += '<polyline points="' + pts + '" fill="none" stroke="#bfe3ff" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
+      }
+      svg += '</svg>';
+      var tr = h('div', { class: 'q4trailwrap' }); tr.innerHTML = svg;
+      board.appendChild(bg); board.appendChild(tr); board.appendChild(fg);
+      el.appendChild(board);
+
+      var leg = h('div', { class: 'legendmap q4leg' },
+        h('span', {}, h('i', { class: 'st', text: '🏠' }), 'Start'),
+        h('span', {}, h('i', { class: 'st', text: '①' }), 'Funkstation'),
+        lv === 2 ? h('span', {}, h('i', { class: 'st', text: '📡' }), 'Wetterstation') : null,
+        h('span', {}, h('i', { class: 'rock', text: '🏔️' }), 'Berg'),
+        h('span', {}, h('i', { class: 'aval', text: '⚠️' }), h('i', { class: 'zone', text: '' }), 'Lawinengefahr'),
+        lv === 2 ? h('span', {}, h('i', { class: 'deep', text: '❄️' }), 'Tiefschnee (2 Striche)') : null,
+        lv === 2 ? h('span', {}, h('i', { class: 'akku', text: '🔋' }), 'Ersatzakku (+' + BONUS + ')') : null);
+      el.appendChild(leg);
     },
     check: function (d) {
-      var p = d.path;
-      if (p[p.length - 1] !== GOAL) return { status: 'incomplete', msg: 'Dein Weg muss bei der Wetterstation 📡 enden.' };
-      var order = p.map(cellAt).filter(function (c) { return '123'.indexOf(c) >= 0; }).join('');
-      if (order !== '123') {
-        var miss = ['1', '2', '3'].filter(function (s) { return order.indexOf(s) < 0; });
-        if (miss.length) return { status: 'wrong', msg: 'Du hast Funkstation ' + listDe(miss) + ' ausgelassen.' };
-        return { status: 'wrong', msg: 'Die Funkstationen müssen in der Reihenfolge ① → ② → ③ angefahren werden.' };
+      fix(d);
+      var lv = d.stage, L = LV[lv], p = d['p' + lv];
+      for (var k = 1; k < p.length; k++) {
+        var c = cellAt(L, p[k]);
+        if (!adj(L, p[k - 1], p[k]) || c === '#' || c === 'L' || L.zone[p[k]] || p.indexOf(p[k]) !== k) { d['p' + lv] = [L.s]; return { status: 'wrong', msg: 'Mit dieser Route stimmt etwas nicht. Bitte fahre nochmals neu.' }; }
       }
-      if (p.some(function (i) { return ZONE[i]; })) return { status: 'wrong', msg: 'Dein Weg führt durch die Lawinenzone direkt neben dem Warnschild ⚠.' };
-      if (p.length - 1 > MAX) return { status: 'wrong', msg: 'Dein Weg ist ' + (p.length - 1) + ' Schritte lang. Die Batterie reicht aber nur für ' + MAX + ' Schritte. Gibt es eine Abkürzung?' };
+      if (lv === 1) {
+        if (p[p.length - 1] !== L.g) return { status: 'incomplete', msg: 'Fahre zuerst bis zur Funkstation ③.' };
+        var order = p.map(function (i) { return cellAt(L, i); }).filter(function (c) { return '123'.indexOf(c) >= 0; }).join('');
+        if (order !== '123') {
+          var miss = ['1', '2'].filter(function (s) { return order.indexOf(s) < 0; });
+          if (miss.length) return { status: 'wrong', msg: 'Du hast Funkstation ' + listDe(miss) + ' ausgelassen.' };
+          return { status: 'wrong', msg: 'Die Funkstationen müssen in der Reihenfolge ① → ② → ③ angefahren werden.' };
+        }
+        if (battery(1, p) < 0) return { status: 'wrong', msg: 'Die Batterie reicht nur für ' + L.bat + ' Schritte.' };
+        return { status: 'stage', msg: 'Level 1 geschafft! Bei ③ wird die Batterie auf ' + LV[2].bat + ' Striche geladen. Weiter zur Wetterstation 📡!' };
+      }
+      if (p[p.length - 1] !== L.g) return { status: 'incomplete', msg: 'Fahre bis zur Wetterstation 📡.' };
+      if (battery(2, p) < 0) { d.p2 = [L.s]; return { status: 'wrong', msg: 'Mit dieser Route wäre die Batterie leer. Level 2 beginnt nochmals bei Funkstation ③.' }; }
       return { status: 'ok' };
     }
   };
@@ -2190,9 +2328,10 @@ var STORY = {
   4: { ic: '🛷', pro: [
       'Die alte Wetterstation am Eisfjord ist seit Jahren verlassen. Trotzdem sendet sie seit der Sturmnacht ein schwaches Funksignal.',
       'In der Garage steht ein Motorschlitten bereit. Die Batterie ist allerdings fast leer und am Fjord herrscht Lawinengefahr.',
-      'Unterwegs müsst ihr drei Funkstationen anfahren, damit die Zentrale euch nicht aus den Augen verliert. Plant die Route genau, bevor ihr losfahrt!'
+      'Unterwegs müsst ihr drei Funkstationen anfahren, damit die Zentrale euch nicht aus den Augen verliert. Bei Funkstation ③ könnt ihr die Batterie aufladen.',
+      'Hinter ③ beginnt das Gebiet am Eisfjord mit Tiefschnee. Dort frisst der Motorschlitten doppelt so viel Strom. Plant die Route genau, bevor ihr losfahrt!'
     ], epi: [
-      'Mit dem letzten Rest Batterie erreicht ihr die Wetterstation. Drinnen ist es eiskalt. Auf dem Messgerät liegt das vierte Energiefragment.',
+      'Mit dem allerletzten Strich Batterie erreicht ihr die Wetterstation. Drinnen ist es eiskalt. Auf dem Messgerät liegt das vierte Energiefragment.',
       'Die Aufzeichnungen zeigen etwas Seltsames: In der Nacht des Ausfalls tobte ein gewaltiger Polarlicht-Sturm über dem Nordpol.',
       'Hat dieser Sturm die Weihnachtsmaschine lahmgelegt? Über das Wochenende werten die Wichtel die Daten aus.'
     ] },
@@ -3219,7 +3358,7 @@ function viewMission(root, id) {
     var sb = h('details', { class: 'solutionbox' }, h('summary', { text: '🧑‍🏫 Lösung (nur Testmodus)' }),
       h('p', {}, h('b', { text: 'Lösung: ' }), m.solution),
       h('p', {}, h('b', { text: 'Lösungsweg: ' }), m.explain));
-    if (m.getHints) { [1, 2, 3].forEach(function (s) { sb.appendChild(h('p', { html: '<b>Hinweise Stufe ' + s + ':</b><br>' + m.getHints({ stage: s }).map(function (x, i) { return (i + 1) + '. ' + x; }).join('<br>') })); }); }
+    if (m.getHints) { [1, 2, 3].slice(0, m.stageCount || 3).forEach(function (s) { sb.appendChild(h('p', { html: '<b>Hinweise Stufe ' + s + ':</b><br>' + m.getHints({ stage: s }).map(function (x, i) { return (i + 1) + '. ' + x; }).join('<br>') })); }); }
     else sb.appendChild(h('p', { html: '<b>Hinweise:</b><br>' + m.hints.map(function (x, i) { return (i + 1) + '. ' + x; }).join('<br>') }));
     sb.appendChild(h('div', { class: 'row' },
       m._solve && !ms.solved ? h('button', { type: 'button', class: 'btn small', text: 'Lösung einsetzen', onclick: function () { ms.data = m._solve(); saveState(); render(); } }) : null,
@@ -3386,7 +3525,7 @@ function viewSolutions(root) {
   var t = h('table', { class: 'ov' }, h('tr', {}, h('th', { text: 'Datum' }), h('th', { text: 'Mission' }), h('th', { text: 'Rätselart' }), h('th', { text: 'Lösung' }), h('th', { text: 'Zeit' })));
   for (var i = 1; i <= 14; i++) {
     var m = MISSIONS[i];
-    var hs = m.getHints ? [1, 2, 3].map(function (s) { return 'Stufe ' + s + ': ' + m.getHints({ stage: s }).join(' / '); }) : m.hints;
+    var hs = m.getHints ? [1, 2, 3].slice(0, m.stageCount || 3).map(function (s) { return 'Stufe ' + s + ': ' + m.getHints({ stage: s }).join(' / '); }) : m.hints;
     t.appendChild(h('tr', {},
       h('td', { text: dateInfo(m.date).wds + ' ' + dateInfo(m.date).day + '.12.' }),
       h('td', {}, h('b', { text: i + '. ' + m.title }), h('details', { class: 'explain' }, h('summary', { text: 'Lösungsweg & Hinweise' }), h('p', { text: m.explain }), h('ol', {}, hs.map(function (x) { return h('li', { html: x }); }))), h('button', { type: 'button', class: 'btn small', text: 'Öffnen', onclick: (function (id) { return function () { go('m' + id); }; })(i) })),
